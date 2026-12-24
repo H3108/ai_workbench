@@ -19,7 +19,7 @@ for (const file of files) {
   for (const [, command] of text.matchAll(/\bbun run ([\w:-]+)/g)) {
     if (!Object.hasOwn(commands, command)) errors.add(`${file} 引用了不存在的命令 ${command}`);
   }
-  for (const [, path] of text.matchAll(/\bbun ((?:tests|scripts)\/[\w./-]+\.(?:mjs|ts))\b/g)) {
+  for (const [, path] of text.matchAll(/\b(?:bun|node) ((?:tests|scripts)\/[\w./-]+\.(?:mjs|ts))\b/g)) {
     if (!existsSync(resolve(root, path))) errors.add(`${file} 缺少脚本 ${path}`);
   }
 }
