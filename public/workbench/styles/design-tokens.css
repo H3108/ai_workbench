@@ -1,0 +1,168 @@
+:root {
+  --font-ui: Inter, "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  --text-small: 12px;
+  --leading-small: 18px;
+  --text-dense: 13px;
+  --leading-dense: 20px;
+  --text-body: 14px;
+  --leading-body: 22px;
+  --text-control: var(--text-body);
+  --leading-control: 20px;
+  --text-emphasis: 16px;
+  --leading-emphasis: 24px;
+  --text-section: 18px;
+  --leading-section: 26px;
+  --text-feature: 24px;
+  --leading-feature: 32px;
+  --text-page: 28px;
+  --leading-page: 36px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-small: 4px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-dialog: 16px;
+  --control-height: 40px;
+  --compact-control-height: 32px;
+  --touch-height: 44px;
+  --icon-size: 16px;
+  --icon-stroke: 1.75;
+  --motion-fast: 140ms;
+  --page-max-width: 1080px;
+  --panel-gutter: var(--space-6);
+  --list-row-height: 48px;
+
+  --wb-canvas: light-dark(#f4f7f5, #151d1a);
+  --wb-surface: light-dark(#fff, #1c2723);
+  --wb-subtle: light-dark(#eaf0ed, #2a3731);
+  --wb-line: light-dark(#dce5e0, #34443c);
+  --wb-input-line: light-dark(#809289, #72877b);
+  --wb-control-line: light-dark(#cbd8d0, #45584e);
+  --wb-hover: light-dark(#f0f4f1, #2b3832);
+  --wb-ink: light-dark(#172821, #eaf2ed);
+  --wb-muted: light-dark(#50665c, #b0c2b8);
+  --wb-brand: light-dark(#00654f, #8be2bb);
+  --wb-on-brand: light-dark(#fff, #102b20);
+  --wb-brand-bg: light-dark(#e5f3ed, #253d34);
+  --wb-brand-line: light-dark(#cae1d5, #435f53);
+  --wb-authorization-bg: #00654f;
+  --wb-authorization-ink: #fff;
+  --wb-good: light-dark(#20634a, #92dabb);
+  --wb-good-bg: light-dark(#e8f5ec, #263e35);
+  --wb-bad: light-dark(#962e47, #ffafbf);
+  --wb-bad-bg: light-dark(#fceef1, #4a2d39);
+  --wb-warn: light-dark(#885016, #efba76);
+  --wb-warn-bg: light-dark(#faf0df, #423326);
+  --wb-overlay: light-dark(#10291f70, #060e0bd0);
+  --wb-shadow: light-dark(#22392d12, #080d0a36);
+  --wb-elevation: 0 1px 3px var(--wb-shadow);
+}
+
+.app-confirmation {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--app-border-default, var(--wb-line));
+  border-radius: var(--radius-dialog);
+  background: var(--app-panel, var(--wb-surface));
+  color: var(--app-text, var(--wb-ink));
+  box-shadow: var(--app-elevation-shadow, 0 12px 40px var(--wb-shadow));
+}
+.app-confirmation::backdrop {
+  background: rgba(0, 0, 0, .48);
+  backdrop-filter: blur(2px);
+}
+.app-confirmation form {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(16px, 5vw, 24px);
+  min-width: 0;
+}
+.app-confirmation h2 {
+  margin: 0;
+  font-size: var(--text-section);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-section);
+}
+.app-confirmation p {
+  margin: 0;
+  color: var(--app-text-secondary, var(--wb-muted));
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.app-confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.app-confirmation-actions button {
+  min-height: var(--control-height);
+  padding: 0 16px;
+  border: 1px solid var(--app-border-default, var(--wb-line));
+  border-radius: var(--radius-control);
+  color: inherit;
+  background: var(--app-panel, var(--wb-surface));
+  font: inherit;
+  cursor: pointer;
+}
+.app-confirmation-actions button:hover {
+  background: var(--app-hover, var(--wb-subtle));
+}
+.app-confirmation-actions .app-confirmation-primary {
+  font-weight: var(--weight-semibold);
+  color: var(--app-panel, var(--wb-on-brand));
+  background: var(--app-text, var(--wb-brand));
+  border-color: transparent;
+}
+.app-confirmation-actions .app-confirmation-primary.danger {
+  color: var(--app-danger, var(--wb-bad));
+  background: color-mix(in srgb, var(--app-danger, var(--wb-bad)) 13%, var(--app-panel, var(--wb-surface)));
+  border-color: color-mix(in srgb, var(--app-danger, var(--wb-bad)) 30%, var(--app-border-default, var(--wb-line)));
+}
+.app-confirmation-actions .app-confirmation-primary:hover {
+  filter: brightness(.92);
+}
+.app-confirmation-actions button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.app-field-error {
+  display: block;
+  color: var(--app-danger, var(--wb-bad));
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  overflow-wrap: anywhere;
+}
+[hidden] + .app-field-error {
+  display: none;
+}
+@media (pointer: coarse) {
+  .app-confirmation-actions button {
+    min-height: var(--touch-height);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; }
+}

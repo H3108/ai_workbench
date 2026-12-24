@@ -1,0 +1,16 @@
+[Unit]
+Description=Verify and snapshot AI Workbench SQLite databases
+After=ai-workbench.service
+ConditionPathExists=/var/lib/ai-workbench/im/im.sqlite
+
+[Service]
+Type=oneshot
+User=vps
+Group=vps
+UMask=0077
+WorkingDirectory=/opt/ai-workbench/current
+ExecStart=/usr/local/bin/bun scripts/backup.ts backup /var/lib/ai-workbench /var/backups/ai-workbench 7
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups/ai-workbench -/var/lib/ai-workbench/accounts /var/lib/ai-workbench/im
+PrivateTmp=true

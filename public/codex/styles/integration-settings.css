@@ -1,0 +1,60 @@
+.integration-list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.integration-list-toolbar button[hidden] {
+  display: none;
+}
+#integrationWorkspaceActions:empty,
+#integrationDetails:empty {
+  display: none;
+}
+.integration-row-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  max-width: 50%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.integration-list-status {
+  color: var(--app-text-secondary);
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.integration-row {
+  min-height: 58px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--app-border);
+}
+.integration-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.integration-row p,
+.integration-row small {
+  color: var(--app-text-secondary);
+  font-size: var(--text-small, 12px);
+}
+.integration-row p {
+  margin-top: 3px;
+  white-space: pre-line;
+}
+.integration-row button {
+  flex-shrink: 0;
+}
+#archivedThreads .settings-row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#archivedStatus {
+  color: var(--app-text-secondary);
+}

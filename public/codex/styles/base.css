@@ -1,0 +1,204 @@
+:root {
+  color-scheme: dark;
+  --bg: #171717;
+  --sidebar: #202020;
+  --surface: #242424;
+  --surface-raised: #2b2b2b;
+  --surface-hover: #303030;
+  --border: #343434;
+  --border-strong: #464646;
+  --text: #ececec;
+  --text-strong: #fff;
+  --muted: #aaa;
+  --faint: #737373;
+  --accent: #e7e7e7;
+  --success: #69a98e;
+  --warning: #d7a95e;
+  --danger: #e77a73;
+  --selection: #30302f;
+  --ui: var(--font-ui);
+  --mono: var(--font-mono);
+  --sidebar-w: 275px;
+  --sidebar-motion-duration: 500ms;
+  --sidebar-motion-easing: linear(
+    0,
+    0.012 2%,
+    0.047 4%,
+    0.172 8%,
+    0.358 12%,
+    0.557 16%,
+    0.735 20%,
+    0.871 24%,
+    0.961 28%,
+    1.014 34%,
+    1.032 40%,
+    1.025 48%,
+    1.011 58%,
+    1.002 70%,
+    1 100%
+  );
+}
+html.i18n-pending body {
+  visibility: hidden;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  font: var(--text-dense)/var(--leading-dense) var(--ui);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+:where(button, a, summary):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--app-text) 62%, transparent);
+  outline-offset: 2px;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-slot {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  line-height: 0;
+  flex: 0 0 18px;
+}
+.icon-slot > svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+.app-shell {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr);
+  background: var(--bg);
+}
+.password-gate {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: start center;
+  padding-top: clamp(108px, 22vh, 184px);
+  background: color-mix(in srgb, var(--app-main) 94%, transparent);
+  backdrop-filter: blur(28px) saturate(0.35);
+}
+.password-gate[hidden],
+#app[hidden] {
+  display: none;
+}
+#codexStartupError { color: var(--app-danger); }
+#codexStartupRetry { margin-top: 16px; }
+.password-login {
+  width: min(320px, calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+.password-codex-mark {
+  width: 48px;
+  height: 48px;
+  display: block;
+  align-self: center;
+  margin: 0 auto 18px;
+  color: color-mix(in srgb, var(--app-text) 42%, transparent);
+}
+.password-login h1 {
+  margin: 0 0 14px;
+  color: var(--app-text);
+  font-size: var(--text-section);
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.password-login input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--app-text) 13%, transparent);
+  border-radius: 10px;
+  outline: 0;
+  background: color-mix(in srgb, var(--app-main) 98%, var(--app-text));
+  color: var(--app-text);
+  font-size: var(--text-body);
+  box-shadow: none;
+}
+.password-login input + input {
+  margin-top: 8px;
+}
+.password-login input[hidden] {
+  display: none;
+}
+.password-login input::placeholder {
+  color: color-mix(in srgb, var(--app-text) 48%, transparent);
+}
+.password-login input:focus {
+  border-color: color-mix(in srgb, var(--app-text) 28%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-text) 5%, transparent);
+}
+.password-error {
+  min-height: 18px;
+  padding: 5px 2px 0;
+  color: var(--app-danger);
+  font-size: var(--text-small);
+  line-height: 18px;
+  text-align: left;
+}
+.password-error[hidden] {
+  display: block;
+  visibility: hidden;
+}
+.password-login button {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  border-radius: 12px;
+  background: var(--app-text);
+  color: var(--app-main);
+  font-size: var(--text-body);
+  font-weight: 500;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.password-login button:hover {
+  opacity: 0.9;
+}
+.password-login button:active {
+  transform: scale(0.99);
+}
+.password-login button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}

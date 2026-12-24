@@ -1,0 +1,270 @@
+.side-panel,
+.summary-panel {
+  grid-column: 3;
+  grid-row: 2/4;
+  min-width: 0;
+  width: var(--right-panel-w);
+  min-height: 0;
+  border-left: 1px solid var(--app-border);
+  background: var(--app-panel);
+  color: var(--app-text);
+}
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.summary-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.side-panel[hidden],
+.summary-panel[hidden] {
+  display: none;
+}
+.summary-panel-toolbar {
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 14px;
+  border-bottom: 1px solid var(--app-border);
+}
+.summary-panel-toolbar strong {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--app-text);
+}
+.summary-panel-toolbar .icon-button {
+  margin-left: auto;
+}
+.side-panel-toolbar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--app-border);
+  padding: 0 8px 0 10px;
+  flex: 0 0 40px;
+}
+.side-panel-tabs {
+  min-width: 0;
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  overflow: hidden;
+}
+.side-panel-tab {
+  height: 30px;
+  min-width: 0;
+  max-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  border-radius: 7px;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.side-panel-tab[hidden] {
+  display: none;
+}
+.side-panel-tab:hover,
+.side-panel-tab.active {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.side-panel-tab span {
+  color: var(--app-text-tertiary);
+}
+.side-panel-tools {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: auto;
+}
+.side-panel-launcher,
+.review-panel-content,
+.side-panel-browser,
+.side-panel-files {
+  min-height: 0;
+  flex: 1;
+  background: var(--app-panel);
+}
+.runtime-view { flex: 1; min-height: 0; overflow: auto; padding: 12px; }
+.runtime-view[hidden], .runtime-desktop-image[hidden] { display: none; }
+.runtime-view p { margin: 0 0 8px; color: var(--app-text-secondary); font-size: var(--text-small); overflow-wrap: anywhere; }
+.runtime-view img, .runtime-desktop-image { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--app-border); }
+.runtime-actions { display: flex; gap: 6px; margin-top: 8px; }
+.runtime-meta { margin: 0 0 8px; color: var(--app-text-secondary); font-size: var(--text-small); overflow-wrap: anywhere; }
+.runtime-tabs { margin: 0 0 10px; color: var(--app-text-secondary); font-size: var(--text-small); }
+.runtime-tabs summary { cursor: pointer; color: var(--app-text); }
+.runtime-tabs ul { margin: 6px 0 0; padding-left: 18px; overflow-wrap: anywhere; }
+.side-panel-launcher {
+  display: flex;
+  overflow: auto;
+  padding: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.side-panel-launcher[hidden],
+.review-panel-content[hidden],
+.side-panel-browser[hidden],
+.side-panel-files[hidden] {
+  display: none;
+}
+.side-panel-launcher-list {
+  width: min(100%, 576px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.side-panel-launcher-action {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--app-fog);
+  color: var(--app-text);
+  text-align: left;
+  font-size: var(--text-dense);
+}
+.side-panel-launcher-action:hover {
+  background: var(--app-hover);
+}
+.side-panel-launcher-action .icon-slot {
+  color: var(--app-text-secondary);
+}
+.review-panel-content {
+  overflow: hidden;
+}
+#changesPanel {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-panel);
+}
+.change-summary {
+  height: 40px;
+  border-bottom: 1px solid var(--app-border);
+  color: var(--app-text-secondary);
+}
+.change-list {
+  background: var(--app-panel);
+}
+.review-file {
+  border-bottom-color: var(--app-border);
+}
+.review-file-head {
+  color: var(--app-text);
+  background: var(--app-panel);
+}
+.review-file-head:hover {
+  background: var(--app-hover);
+}
+.review-hunk {
+  border-top-color: var(--app-border-default);
+  background: var(--app-main);
+}
+.review-hunk-head {
+  background: color-mix(in srgb, var(--app-text) 6%, var(--app-main));
+  color: color-mix(in srgb, var(--app-text) 70%, transparent);
+}
+.review-line {
+  color: var(--app-text);
+}
+.review-line.context {
+  background: var(--app-main);
+  color: var(--app-text);
+}
+.review-line.empty {
+  background: color-mix(in srgb, var(--app-text) 2.5%, var(--app-main));
+}
+.review-line.add {
+  background: var(--app-editor-added);
+  color: var(--app-text);
+}
+.review-line.add .review-sign {
+  background: var(--app-editor-added);
+  color: var(--app-decoration-added);
+}
+.review-line.delete {
+  background: var(--app-editor-deleted);
+  color: var(--app-text);
+}
+.review-line.delete .review-sign {
+  background: var(--app-editor-deleted);
+  color: var(--app-decoration-deleted);
+}
+.review-split-row {
+  border-bottom-color: var(--app-border);
+}
+.review-side:first-child {
+  border-right-color: var(--app-border-default);
+}
+.side-panel-files {
+  padding: 10px 8px;
+  overflow: auto;
+}
+.files-panel-root {
+  padding: 4px 8px 10px;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+.files-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--app-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.files-tree-row:hover,
+.files-tree-row:focus-visible {
+  background: var(--app-hover);
+}
+.files-tree-row > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.files-tree-row .icon-slot,
+.files-tree-row .icon-slot svg {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  color: var(--app-text-secondary);
+}
+.files-tree-row::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary .files-tree-chevron {
+  transform: rotate(90deg);
+}
+.files-tree-children {
+  margin-left: 12px;
+  padding-left: 4px;
+  border-left: 1px solid var(--app-border);
+}
+.files-tree-file {
+  padding-left: 28px;
+}
+.files-tree-status {
+  padding: 8px;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+}

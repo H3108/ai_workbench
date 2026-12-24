@@ -1,0 +1,259 @@
+@media (hover: none) {
+  .sidebar-action {
+    opacity: 1;
+  }
+}
+.thread-name {
+  font-size: var(--text-body);
+  line-height: 20px;
+}
+.thread-meta {
+  display: none;
+}
+.sidebar-footer {
+  padding: 0 8px;
+  border-top: 0.5px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+}
+.sidebar-footer-row {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.sidebar-usage {
+  flex: none;
+  padding: 0 6px;
+  font-size: var(--text-small);
+  line-height: 15px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sidebar-usage-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sidebar-usage[hidden],
+.sidebar-usage-row[hidden] {
+  display: none;
+}
+.sidebar-usage-value {
+  color: var(--app-text);
+  font-variant-numeric: tabular-nums;
+}
+.account-button {
+  min-width: 0;
+  flex: 1;
+  height: 30px;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 10px;
+  color: var(--app-text);
+}
+.account-button:hover,
+.account-button[aria-expanded='true'] {
+  background: var(--app-hover);
+}
+.account-button .account-avatar {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+}
+.account-button .account-avatar img {
+  width: 20px;
+  height: 20px;
+}
+.account-settings-icon {
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--app-text-secondary);
+}
+.account-settings-icon .icon-slot,
+.account-settings-icon .icon-slot svg {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+}
+.account-button-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+.account-button-copy strong,
+.account-button-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-button-copy strong {
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 20px;
+}
+.account-button-copy small {
+  display: none;
+}
+.sidebar-help-button .icon-slot,
+.sidebar-help-button .icon-slot svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+}
+.sidebar-help-menu {
+  position: absolute;
+  z-index: 45;
+  right: 8px;
+  bottom: 44px;
+  width: 210px;
+  padding: 6px;
+  border: 1px solid var(--app-border-default);
+  border-radius: 11px;
+  background: var(--app-panel);
+  box-shadow: var(--app-elevation-shadow);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    display 0.15s allow-discrete;
+}
+.sidebar-help-menu[hidden] {
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+}
+.sidebar-help-menu button,
+.sidebar-help-menu a {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+  text-align: left;
+  text-decoration: none;
+}
+.sidebar-help-menu button:hover,
+.sidebar-help-menu a:hover {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.sidebar-help-menu .icon-slot,
+.sidebar-help-menu .icon-slot svg {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+}
+.account-menu {
+  left: 8px;
+  right: 8px;
+  bottom: 44px;
+  padding: 6px;
+  border-color: var(--app-border-default);
+  border-radius: 11px;
+  background: var(--app-panel);
+  box-shadow: var(--app-elevation-shadow);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    display 0.15s allow-discrete;
+}
+.account-menu[hidden] {
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+}
+@starting-style {
+  .sidebar-search-panel:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  .sidebar-help-menu:not([hidden]),
+  .account-menu:not([hidden]) {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+.account-menu-identity {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 7px;
+}
+.account-menu-identity > .account-menu-avatar {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+}
+.account-menu-identity > .account-menu-avatar img {
+  width: 30px;
+  height: 30px;
+}
+.account-menu-identity > span:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.account-menu-identity strong,
+.account-menu-identity small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu-identity strong {
+  font-size: var(--text-small);
+  font-weight: 560;
+  color: var(--app-text);
+}
+.account-menu-identity small {
+  font-size: var(--text-small);
+  color: var(--app-text-tertiary);
+}
+.account-menu-separator {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--app-border-default);
+}
+.account-menu-row {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+  text-align: left;
+}
+.account-menu-row:hover {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.account-menu-row .icon-slot,
+.account-menu-row .icon-slot svg {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+}
+.account-menu-status {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+}

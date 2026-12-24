@@ -1,0 +1,122 @@
+.send-button {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  margin-left: 1px;
+  background: var(--app-text);
+  color: var(--app-main);
+}
+.send-button:hover {
+  filter: brightness(0.9);
+}
+.send-button:disabled {
+  opacity: .48;
+  filter: none;
+}
+.send-button .icon-slot,
+.send-button .icon-slot > svg {
+  width: 16px;
+  height: 16px;
+}
+.send-button[data-submit-mode='stop'] .icon-slot > svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 720px) {
+  .composer textarea {
+    min-height: 54px;
+  }
+  .composer-footer {
+    overflow: visible;
+  }
+  .composer-project-control {
+    max-width: 128px;
+  }
+  .composer-project-control #composerProjectLabel {
+    max-width: 74px;
+  }
+  .model-trigger {
+    width: auto;
+    max-width: 150px;
+  }
+  .model-trigger > span:first-child {
+    display: inline-block;
+  }
+  .model-trigger #modelLabel {
+    max-width: 78px;
+  }
+  .message-image {
+    max-height: 52vh;
+  }
+  .activity-output.activity-image-output {
+    margin-left: 20px;
+  }
+  .image-viewer {
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .image-viewer-stage {
+    padding: 8px;
+  }
+  .image-viewer-heading span {
+    display: none;
+  }
+  .image-viewer-original {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 420px) {
+  .composer-dock {
+    padding-top: 4px;
+  }
+  .approval-control .control-label {
+    display: none;
+  }
+  .approval-control {
+    width: 40px;
+    flex-shrink: 0;
+    padding: 0;
+    justify-content: center;
+  }
+  .composer-project-control {
+    max-width: 88px;
+  }
+  .composer-project-control > .icon-slot:first-child {
+    display: none;
+  }
+  .composer-project-control #composerProjectLabel {
+    max-width: 54px;
+  }
+  .model-trigger {
+    max-width: 118px;
+    padding-inline: 5px;
+  }
+  .model-trigger #modelLabel {
+    max-width: 54px;
+  }
+  .composer-left {
+    min-width: 0;
+    flex: 1;
+  }
+}
+@media (max-width: 360px) {
+  .context-usage {
+    display: none;
+  }
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .composer-workspace {
+    height: 52px;
+  }
+  .composer-workspace .composer-project-control,
+  .composer-footer :is(.composer-text-button, .composer-circle-button, .send-button) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .composer-footer :is(.composer-circle-button, .send-button) {
+    flex-basis: 44px;
+  }
+}

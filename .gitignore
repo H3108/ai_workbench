@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.workbench/
+.env
+.env.local
+test-results/
+playwright-report/
+.artifacts/
+/tmp/
+/test_tmp/

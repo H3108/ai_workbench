@@ -1,0 +1,88 @@
+.user-message {
+  max-width: 77%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--app-text) 5%, transparent);
+  color: var(--app-text);
+}
+.composer {
+  border: 1px solid var(--app-border-default);
+  background: var(--app-input);
+  box-shadow: var(--app-elevation-shadow);
+}
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--app-text) 26%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--app-text) 7%, transparent),
+    var(--app-elevation-shadow);
+}
+.composer textarea {
+  color: var(--app-text);
+}
+.composer textarea::placeholder {
+  color: var(--app-text-tertiary);
+}
+.utility-button,
+.select-button {
+  background: transparent;
+  color: var(--app-text-secondary);
+}
+.utility-button:hover,
+.select-button:hover {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.composer-caption {
+  color: var(--app-text-secondary);
+}
+.approval-card {
+  background: var(--app-input);
+  color: var(--app-text);
+  box-shadow: var(--app-elevation-shadow);
+}
+.approval-actions .approval-deny:hover:not(:disabled),
+.approval-actions .approval-leading:hover:not(:disabled),
+.approval-actions .approval-menu-toggle:hover:not(:disabled) {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.approval-command code {
+  display: block;
+  max-height: 8lh;
+  overflow: auto;
+  background: color-mix(in srgb, var(--app-text) 6%, var(--app-main));
+  color: var(--app-text);
+  -webkit-line-clamp: unset;
+}
+.approval-menu,
+.model-menu {
+  border-color: var(--app-border-default);
+  background: var(--app-panel);
+  color: var(--app-text);
+  box-shadow: var(--app-elevation-shadow);
+}
+.approval-menu {
+  top: calc(100% + 6px);
+  right: 0;
+  bottom: auto;
+}
+.approval-menu button,
+.model-option {
+  color: var(--app-text);
+  background: transparent;
+}
+.approval-menu button:hover,
+.model-option:hover,
+.model-option.selected {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.approval-review-link {
+  background: var(--app-fog);
+  color: var(--app-text-secondary);
+}
+.approval-review-link:hover {
+  background: var(--app-hover);
+  color: var(--app-text);
+}

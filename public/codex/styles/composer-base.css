@@ -1,0 +1,222 @@
+.composer-dock {
+  flex: none;
+  padding: 10px max(16px, calc((100% - 800px) / 2)) 8px;
+  border-top: 1px solid rgba(52, 52, 52, 0.7);
+  background: var(--bg);
+}
+.composer {
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: #242424;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+}
+.composer:focus-within {
+  border-color: #60605d;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.07),
+    0 8px 28px rgba(0, 0, 0, 0.24);
+}
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  max-height: 190px;
+  padding: 13px 14px 7px;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-strong);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  overflow-y: auto;
+}
+.composer-footer {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px 7px;
+}
+.composer-left,
+.composer-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.composer-left {
+  min-width: 0;
+}
+.composer-right {
+  margin-left: auto;
+}
+.utility-button {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+.utility-button:hover {
+  background: #303030;
+  color: var(--text);
+}
+.utility-button.icon-only {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
+}
+.utility-button .icon-slot {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+}
+.utility-button .icon-slot svg {
+  width: 14px;
+  height: 14px;
+}
+.select-button {
+  height: 30px;
+  max-width: 150px;
+  border: 0;
+  outline: 0;
+  border-radius: 8px;
+  padding: 0 25px 0 8px;
+  background: #242424;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.select-button:hover {
+  background: #303030;
+  color: var(--text);
+}
+.select-button.compact {
+  max-width: 90px;
+}
+.model-picker {
+  position: relative;
+}
+.model-trigger {
+  min-width: 112px;
+  max-width: 160px;
+  padding: 0 7px 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.model-trigger > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-trigger .chevron {
+  margin-left: auto;
+}
+.model-menu {
+  position: absolute;
+  left: 0;
+  bottom: 36px;
+  z-index: 40;
+  width: 310px;
+  max-height: min(420px, 70vh);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #292929;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+.model-menu[hidden] {
+  display: none;
+}
+.model-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+.model-option:hover,
+.model-option.selected {
+  background: #353535;
+}
+.model-option > span:first-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.model-option strong {
+  font-size: var(--text-small);
+  font-weight: 590;
+  color: var(--text-strong);
+}
+.model-option small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--faint);
+  font-size: var(--text-small);
+}
+.model-check {
+  margin-left: auto;
+  color: var(--success);
+}
+.context-label {
+  font: var(--text-small) var(--mono);
+  color: var(--faint);
+}
+.context-ring {
+  --usage: 0%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: conic-gradient(#aaa var(--usage), #444 var(--usage));
+  position: relative;
+}
+.context-ring:after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #242424;
+  border-radius: 50%;
+}
+.send-button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #ececec;
+  color: #171717;
+  margin-left: 3px;
+  line-height: 0;
+}
+.send-button:hover {
+  background: #fff;
+}
+.send-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.send-button .icon-slot {
+  width: 18px;
+  height: 18px;
+}
+.send-button .icon-slot svg {
+  width: 16px;
+  height: 16px;
+  transform: translateY(0.5px);
+}
+.composer-caption {
+  text-align: center;
+  margin-top: 6px;
+  color: #626262;
+  font-size: var(--text-small);
+}

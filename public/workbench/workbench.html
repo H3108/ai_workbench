@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>云开发工作台</title>
+  <link rel="icon" href="/assets/workbench-logo.png" type="image/png" sizes="128x128">
+  <link rel="stylesheet" href="/workbench-shell.css">
+  <script type="module" src="/workbench.js"></script>
+</head>
+<body>
+<main id="development-workbench-mvp">
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><img class="brand-icon" src="/assets/workbench-logo.png" width="32" height="32" alt="">云开发工作台</div>
+      <nav class="navigation" aria-label="工作台导航" hidden>
+        <a href="/" data-go="home" aria-current="page">工作台</a>
+        <a href="/setup" data-go="setup">模型设置</a>
+        <a href="/diagnostics" data-go="diagnostics">连接诊断</a>
+        <a href="/accounts" data-go="accounts">机器人集成</a>
+        <a href="/tasks" data-go="tasks">任务记录</a>
+        <a href="/automation" data-go="automation">自动化</a>
+        <a href="/monitoring" data-go="monitoring">运行状态</a>
+        <a href="/codex" data-go="coding" hidden>打开 Codex</a>
+      </nav>
+      <div class="session-navigation" data-view="session-navigation" hidden>
+        <a class="session-link" href="/login" data-view="login-page" hidden>登录</a>
+        <span class="session-status small muted" data-view="local-session" hidden>本机访问</span>
+        <details class="account-menu" hidden>
+          <summary>
+            <span class="account-avatar" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>
+              </svg>
+            </span>
+            <span class="account-label" data-view="account-label"></span>
+          </summary>
+          <div class="account-dropdown">
+            <div class="account-identity">
+              <strong data-view="account-name"></strong>
+              <span class="small muted" data-view="account-method"></span>
+            </div>
+            <a href="/accounts" data-go="accounts">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5 16q4-6 8 0m2-7h4m-4 5h3"/></svg>
+              机器人集成
+            </a>
+            <button type="button" id="login-settings" aria-haspopup="dialog" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>
+              第三方登录设置
+            </button>
+            <button type="button" data-view="session-logout" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m6-13 5 5-5 5m5-5H9"/></svg>
+              <span data-view="logout-label">退出登录</span>
+            </button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <p class="session-feedback" data-view="session-feedback" role="alert" hidden></p>
+  </header>
+
+  <section class="page" data-view="boot" aria-label="工作台状态">
+    <div class="panel boot-panel">
+      <p data-view="boot-message" role="status">正在加载工作台…</p>
+      <p class="boot-recovery" data-boot-recovery>若页面一直未打开，请检查连接后<a href="">重新加载工作台</a>。</p>
+      <button type="button" class="outline" data-action="retry-status" hidden>重试</button>
+    </div>
+  </section>
+
+  <section class="page" data-page="home" aria-labelledby="dev-home-title" hidden>
+    <div class="page-title"><h1 id="dev-home-title" tabindex="-1">工作台</h1><p class="muted">在浏览器中使用 Codex，或通过 SSH 连接桌面开发工具。</p></div>
+    <div class="home-runtime row"><span class="small muted">执行主机 <strong data-view="home-host">待确认</strong></span><a href="/diagnostics" class="integration-link">连接诊断</a></div>
+    <section class="next" data-view="next-panel" aria-labelledby="dev-next-title">
+      <div role="status">
+        <h2 id="dev-next-title" data-view="next-title">连接 Codex</h2>
+        <p data-view="next-description">配置并验证模型连接后，即可打开网页版。</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" data-action="next">前往模型设置</button>
+      </div>
+    </section>
+    <div class="columns">
+      <section class="panel tool-card" aria-labelledby="dev-codex-card">
+        <div class="tool-heading">
+          <span class="tool-icon codex-card-icon" data-view="codex-card-icon" aria-hidden="true"></span>
+          <div><h2 id="dev-codex-card">Codex</h2></div>
+        </div>
+        <div class="actions"><span class="tag" data-model-status>未配置</span></div>
+        <dl class="home-model-details small" aria-label="模型连接信息">
+          <div class="row"><dt>当前模型连接</dt><dd data-view="home-provider">尚未配置</dd></div>
+          <div class="row"><dt>最近验证</dt><dd data-view="home-verified">暂无记录</dd></div>
+        </dl>
+        <p class="small muted" data-time-zone></p>
+        <div class="actions tool-actions">
+          <button type="button" class="primary" data-action="open-codex" aria-label="打开 Codex 网页版" disabled>打开网页版</button>
+          <button type="button" class="outline" data-desktop="codex" aria-label="Codex 桌面版连接" aria-haspopup="dialog">连接桌面版</button>
+        </div>
+      </section>
+      <section class="panel tool-card" aria-labelledby="dev-claude-card">
+        <div class="tool-heading">
+          <span class="tool-icon claude" aria-hidden="true">✳</span>
+          <div><h2 id="dev-claude-card">Claude Code</h2></div>
+        </div>
+        <div class="actions"><span class="tag" data-tone="warn">网页待接入</span></div>
+        <div class="actions tool-actions">
+          <button type="button" class="outline" data-desktop="claude" aria-label="Claude Code 桌面版连接" aria-haspopup="dialog">连接桌面版</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="page operations" data-page="tasks" aria-labelledby="tasks-title" hidden>
+    <div class="page-title"><h1 id="tasks-title" tabindex="-1">任务记录</h1><p class="muted">按对话查看每轮指令、执行进度和结果。</p></div>
+    <p class="op-error notice" data-tone="bad" role="alert" hidden></p>
+    <div class="op-meta-bar"><span data-time-zone></span><span data-read-status role="status"></span><button class="outline" type="button" data-op-refresh>刷新</button></div>
+    <div class="panel">
+      <form class="op-stack" aria-label="筛选任务">
+        <div class="task-search">
+          <input type="search" name="q" placeholder="搜索指令、回复或编号（如 #2）" aria-label="搜索指令、回复或编号" maxlength="150">
+          <button type="submit" class="outline">搜索</button>
+        </div>
+        <div class="task-filters">
+          <select name="range" aria-label="时间范围"><option value="recent">近 90 天和未结束任务</option><option value="day">近 24 小时</option><option value="older">历史归档</option><option value="all">全部时间</option></select>
+          <select name="source" aria-label="来源"></select>
+          <select name="status" aria-label="状态"></select>
+          <select name="cwd" aria-label="项目"><option value="">全部项目</option></select>
+        </div>
+        <div class="task-plan-filter op-bar" hidden data-plan-filter><span>当前仅显示该计划的记录</span><a href="/tasks" class="op-link">查看全部任务</a></div>
+        <div class="op-bar"><button type="button" class="outline" data-clear-task-filters>重置筛选</button></div>
+      </form>
+      <div class="op-bar task-quick" role="group" aria-label="按对话最新状态筛选" hidden>
+        <button type="button" data-quick="" aria-pressed="true">全部</button>
+        <button type="button" data-quick="running">运行或取消中</button>
+        <button type="button" data-quick="queued">排队中</button>
+        <button type="button" data-quick="approval">待审批或输入</button>
+        <button type="button" data-quick="failed">失败或中断</button>
+        <button type="button" data-quick="cancelled">已取消</button>
+      </div>
+      <p class="small muted" data-task-count-scope hidden>快捷统计按筛选后的对话最新一轮计数，展开对话可查看各轮任务。</p>
+      <div class="op-list"><p class="op-empty muted" role="status" data-op-loading>正在加载任务…</p></div>
+      <div class="op-bar task-pagination" aria-label="分页" hidden>
+        <div class="op-bar">
+          <span class="small muted" data-task-total></span>
+          <select name="limit" aria-label="每页对话数"><option value="20">20 条 / 页</option><option value="50">50 条 / 页</option><option value="100">100 条 / 页</option></select>
+        </div>
+        <div class="op-bar">
+          <button class="outline" type="button" name="previous">上一页</button>
+          <span class="small muted" data-page-number></span>
+          <button class="outline" type="button" name="more">下一页</button>
+        </div>
+        <form class="op-bar" data-jump>
+          <input type="number" min="1" step="1" required aria-label="跳转页码">
+          <button class="outline" type="submit">跳转</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="page operations" data-page="monitoring" aria-labelledby="monitoring-title" hidden>
+    <div class="page-title"><h1 id="monitoring-title" tabindex="-1">运行状态</h1><p class="muted">查看服务器资源使用、服务状态和任务运行情况。</p></div>
+    <p class="op-error notice" data-tone="bad" role="alert" hidden></p>
+    <div class="op-stack">
+      <div class="monitoring-toolbar">
+        <fieldset class="trend-picker">
+          <legend>趋势范围</legend>
+          <div class="trend-options">
+            <label><input type="radio" name="trend-hours" value="1" checked><span>近 1 小时</span></label>
+            <label><input type="radio" name="trend-hours" value="24"><span>近 24 小时</span></label>
+            <label><input type="radio" name="trend-hours" value="168"><span>近 7 天</span></label>
+          </div>
+        </fieldset>
+        <div class="op-meta-bar"><span data-time-zone></span><span data-updated data-read-status role="status">正在读取状态…</span><button class="outline" type="button" data-op-refresh>刷新</button></div>
+      </div>
+      <div class="columns" data-charts></div>
+      <section class="panel" data-health aria-labelledby="services-title" hidden>
+        <h2 id="services-title">服务状态</h2>
+        <dl data-services>
+          <div>
+            <dt title="Codex App Server 的当前连接状态">Codex 服务</dt>
+            <dd>
+              <div class="service-value"><span class="tag service-connection" data-connection></span><span class="small muted" data-restarts></span><span class="small muted" data-codex-protocol></span></div>
+              <a href="/diagnostics" class="service-action">连接诊断</a>
+            </dd>
+          </div>
+          <div>
+            <dt>模型验证</dt>
+            <dd>
+              <div class="service-value"><span class="tag service-connection" data-model-verification></span><span class="small muted" data-model-verified-at hidden></span></div>
+              <a href="/setup" class="service-action">模型设置</a>
+            </dd>
+          </div>
+          <div>
+            <dt>机器人连接</dt>
+            <dd>
+              <div class="service-value" data-bot-statuses></div>
+              <a href="/accounts#chat-robots" class="service-action">机器人管理</a>
+            </dd>
+          </div>
+          <div>
+            <dt title="按提交时间及执行轮次统计，任务记录按对话分组">近 24 小时执行结果</dt>
+            <dd>
+              <div class="service-value"><span>已完成 <b data-completed></b></span><span>失败或中断 <b data-failed></b></span><span>已取消 <b data-cancelled></b></span><span class="small muted">按提交时间及执行轮次统计</span></div>
+              <a href="/tasks?range=day" class="service-action">任务记录</a>
+            </dd>
+          </div>
+          <div data-pending-row hidden>
+            <dt>机器人待核对任务</dt>
+            <dd>
+              <span class="tag" data-tone="warn"><b data-pending-checks></b> 个待核对</span>
+              <a href="/tasks?source=im&amp;range=all" class="service-action">查看机器人任务</a>
+            </dd>
+          </div>
+          <div>
+            <dt>工作台运行时长</dt>
+            <dd class="service-value" data-uptime></dd>
+          </div>
+          <div>
+            <dt>实时连接</dt>
+            <dd class="service-value">
+              <span>WebSocket <b data-web-sockets></b></span>
+              <span>事件流 <b data-event-streams></b></span>
+              <span>终端 <b data-terminals></b></span>
+              <span class="small muted" data-idle-connections hidden>当前无实时会话</span>
+            </dd>
+          </div>
+        </dl>
+        <details class="monitoring-details">
+          <summary>详细诊断指标</summary>
+          <dl class="diagnostic-metrics">
+          <div>
+            <dt>请求与连接</dt>
+            <dd class="service-value">
+              <span title="最近最多 256 个非 SSE HTTP 响应的服务端处理时间">HTTP 服务端 P95 <b data-http-latency></b></span>
+              <span title="最近一次编程页 WebSocket 心跳往返耗时">WebSocket 往返 <b data-ws-latency></b></span>
+              <span>首次回复 P95 <b data-first-response></b></span>
+              <span title="最近最多 128 次任务列表查询的服务端耗时，包含分页和搜索">任务列表 P95 <b data-history-latency></b></span>
+            </dd>
+          </div>
+          <div>
+            <dt>实时传输</dt>
+            <dd class="service-value">
+              <span>事件数据 <b data-realtime-bytes></b></span>
+              <span>终端续接 <b data-terminal-resumes></b></span>
+              <span>心跳超时 <b data-heartbeat-timeouts></b></span>
+            </dd>
+          </div>
+          <div>
+            <dt>进程资源</dt>
+            <dd class="service-value">
+              <span>资源配置内存 <b data-resource-memory></b></span>
+              <span>可用 CPU <b data-resource-cpu></b></span>
+              <span>Codex 进程内存 <b data-app-server-memory></b></span>
+              <span>内存使用率 <b data-memory-pressure></b></span>
+              <span>缓存回收 <b data-pressure-reclaims></b></span>
+              <span>近 60 秒最大事件循环延迟 <b data-event-loop-delay></b></span>
+            </dd>
+          </div>
+          <div>
+            <dt>存储占用</dt>
+            <dd class="service-value">
+              <span>附件 <b data-storage-attachments></b></span>
+              <span>会话 <b data-storage-sessions></b></span>
+              <span>数据库 <b data-storage-databases></b></span>
+              <span>文件日志 <b data-storage-logs></b></span>
+              <span class="muted" data-storage-sample></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Codex 请求</dt>
+            <dd class="service-value">
+              <span>处理中 <b data-rpc-pending></b></span>
+              <span>等待中 <b data-rpc-queued></b></span>
+              <span>队列已满 <b data-rpc-overloaded></b></span>
+              <span>超时 <b data-rpc-timeouts></b></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Agent 运行环境</dt>
+            <dd class="service-value">
+              <span>Browser <b data-runtime-browser></b></span>
+              <span>Computer Use <b data-runtime-computer></b></span>
+              <span>浏览器会话 <b data-runtime-sessions></b></span>
+              <span>运行中 <b data-runtime-busy></b></span>
+              <span>失败 <b data-runtime-failures></b></span>
+              <span>取消 <b data-runtime-cancellations></b></span>
+              <span>超时 <b data-runtime-timeouts></b></span>
+            </dd>
+          </div>
+          </dl>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  <section class="page operations" data-page="automation" aria-labelledby="automation-title" hidden>
+    <div class="page-title op-bar op-between">
+      <div><h1 id="automation-title" tabindex="-1">自动化</h1><p class="muted">设置 Codex 定时任务，关闭网页后仍会自动执行。</p></div>
+      <button type="button" class="primary" data-new-schedule aria-expanded="false" aria-controls="schedule-editor">新建计划</button>
+    </div>
+    <p class="op-error notice" data-tone="bad" role="alert" hidden></p>
+    <div class="op-meta-bar"><span data-time-zone></span><span data-read-status role="status"></span><button class="outline" type="button" data-op-refresh>刷新</button></div>
+    <div class="op-stack">
+      <div class="notice op-bar op-between" data-model-hint hidden><p data-model-state role="status"></p><a class="op-link" href="/setup">模型设置</a></div>
+      <section class="panel" id="schedule-editor" data-editor aria-labelledby="schedule-editor-title" hidden>
+        <h2 id="schedule-editor-title">新建计划</h2>
+        <form class="op-stack">
+          <label>名称<input name="name" placeholder="例如，每日检查构建结果" maxlength="80" required></label>
+          <label>项目路径<input name="cwd" list="schedule-projects" required></label>
+          <datalist id="schedule-projects"></datalist>
+          <label>任务描述<textarea name="prompt" maxlength="10000" rows="3" required></textarea></label>
+          <div class="columns">
+          <label>计划执行时间<input name="start" type="datetime-local" required></label>
+            <label>重复周期<select name="cadence"><option value="once">仅一次</option><option value="hourly">每小时</option><option value="daily">每天</option><option value="weekly">每周</option><option value="interval">自定义间隔</option></select></label>
+            <label hidden>间隔分钟数<input name="intervalMinutes" type="number" min="1" max="525600" value="60" required></label>
+            <label>权限<select name="permission"><option value="read-only">只读</option><option value="workspace-write">允许写入此项目</option></select></label>
+          </div>
+          <details class="schedule-options">
+            <summary>高级选项</summary>
+            <div class="columns">
+              <label>模型 ID<input name="model" maxlength="160" placeholder="留空使用默认模型"></label>
+              <label>超时分钟数<input name="timeoutMinutes" type="number" min="1" max="1440" value="30" required></label>
+              <label>每日执行上限<input name="dailyLimit" type="number" min="1" max="1440" value="24" required></label>
+            </div>
+          </details>
+          <p class="muted small" data-zone></p>
+          <div class="op-bar op-between">
+            <label class="op-bar"><input name="enabled" type="checkbox"> 保存后启用</label>
+            <div class="actions"><button type="button" class="outline" data-close-schedule>取消</button><button type="submit" class="primary">保存计划</button></div>
+          </div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="schedule-list-title">
+        <h2 id="schedule-list-title">执行计划</h2>
+        <div class="op-list"><p class="op-empty muted" role="status" data-op-loading>正在加载计划…</p></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="page" data-page="accounts" aria-labelledby="wb-accounts-title" hidden>
+    <div class="integration-section" id="chat-robots">
+      <header class="page-title row integration-heading">
+        <div>
+          <h1 id="wb-accounts-title" tabindex="-1">机器人集成</h1>
+          <p class="muted">连接飞书或钉钉机器人，在聊天中提交和跟踪 Codex 任务。</p>
+        </div>
+        <button type="button" class="outline" data-im-refresh>刷新状态</button>
+      </header>
+      <p class="small muted">先在开放平台启用机器人和长连接，再填写应用凭据。绑定后可选择任务执行的项目，发送「帮助」查看指令。</p>
+      <div class="op-meta-bar"><span data-time-zone></span><span data-im-updated role="status"></span></div>
+      <p class="notice small" data-im-feedback role="status" hidden></p>
+      <div class="columns" data-im-bots></div>
+      <section class="panel" aria-labelledby="im-tasks-title">
+        <div class="row">
+          <h2 id="im-tasks-title">最近对话</h2>
+          <a class="integration-link" href="/tasks?source=im&amp;range=all">查看全部对话</a>
+        </div>
+        <details class="im-project" data-im-workspace hidden>
+          <summary>默认项目 <span data-im-project-name></span></summary>
+          <p class="mono muted" data-im-project></p>
+        </details>
+        <p class="notice small" data-tone="warn" data-im-unassigned hidden></p>
+        <p class="small muted" data-im-empty hidden>暂无对话</p>
+        <ul class="im-task-list" data-im-tasks></ul>
+      </section>
+      <template data-im-template>
+        <section class="panel im-card">
+          <div class="row"><h2 data-im-field="title"></h2><span class="tag" data-im-field="state"></span></div>
+          <dl class="im-readiness small">
+            <div class="row"><dt>账号绑定</dt><dd class="tag" data-im-field="owner-state">待确认</dd></div>
+            <div class="row"><dt>模型连接</dt><dd class="tag" data-im-field="model-state">待确认</dd></div>
+          </dl>
+          <p class="small muted" data-im-field="readiness-hint" hidden></p>
+          <form>
+            <label class="im-field"><span data-im-field="app-label"></span><input name="appId" required maxlength="256" autocomplete="off"></label>
+            <label class="im-field"><span data-im-field="secret-label"></span><input name="secret" type="password" required maxlength="512" autocomplete="new-password"></label>
+            <div class="actions">
+              <button class="primary" type="submit">保存并连接</button>
+              <button class="outline" type="button" data-im-field="remove" hidden>断开机器人</button>
+              <a class="integration-link" data-im-field="guide" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </form>
+          <p class="small muted" data-im-field="message" hidden></p>
+          <p class="small muted" data-im-field="delivery" hidden></p>
+          <div class="im-field" data-im-field="pairing" hidden>
+            <button class="outline" type="button" data-im-field="pair">生成绑定指令</button>
+            <div class="im-field" data-im-field="code-block" hidden>
+              <label class="small" data-im-field="code-label">发给机器人的私聊指令</label>
+              <div class="im-command">
+                <input type="text" data-im-field="code" readonly>
+                <button type="button" data-im-field="copy-code">复制指令</button>
+              </div>
+              <p class="small muted" data-im-field="code-clock"></p>
+            </div>
+            <p class="small muted" data-im-field="code-expired" hidden role="status">绑定指令已过期，请重新生成。</p>
+          </div>
+          <div class="row im-group-summary" data-im-field="group-summary" hidden>
+            <div>
+              <h4>群聊绑定</h4>
+              <p class="small muted" data-im-field="group-count"></p>
+            </div>
+            <button class="outline" type="button" data-im-field="manage-groups" aria-haspopup="dialog" aria-controls="im-group-dialog">管理群聊</button>
+          </div>
+        </section>
+      </template>
+      <dialog class="workbench-dialog" id="im-group-dialog" aria-labelledby="im-group-title">
+        <header class="dialog-header">
+          <h2 id="im-group-title" data-im-group-title>管理群聊</h2>
+          <button class="dialog-close" type="button" data-im-group-close aria-label="关闭群聊管理" title="关闭" autofocus>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <div class="dialog-body im-dialog-body">
+          <section class="im-group-invite">
+            <h4>添加群聊</h4>
+            <p class="muted">把机器人加入目标群，在群里 @ 机器人并发送以下指令。</p>
+            <div class="im-command">
+              <code data-im-group-command>绑定此群</code>
+              <button type="button" data-im-group-copy>复制指令</button>
+            </div>
+            <p class="im-group-progress small muted" role="status" data-im-group-progress></p>
+          </section>
+          <section class="im-group-section" data-im-group-pending hidden>
+            <h4>待确认</h4>
+            <ul class="im-group-list" data-im-group-pending-list></ul>
+          </section>
+          <section class="im-group-section">
+            <h4>已绑定</h4>
+            <ul class="im-group-list" data-im-group-bound-list></ul>
+            <p class="im-group-empty small muted" data-im-group-empty>还没有绑定群聊。</p>
+          </section>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="page" data-page="setup" aria-labelledby="dev-setup-title" hidden>
+    <div class="page-title"><h1 id="dev-setup-title" tabindex="-1">模型设置</h1><p class="muted">配置 Codex 的模型服务、默认模型和连接凭据。</p></div>
+    <div class="settings-content">
+      <section class="panel settings-panel" aria-labelledby="model-connection-title">
+        <div class="row settings-heading">
+          <div>
+            <h2 id="model-connection-title">连接方式</h2>
+            <p class="small muted current-auth" data-view="auth-mode">尚未配置连接</p>
+          </div>
+          <span class="tag" data-model-status>未配置</span>
+        </div>
+        <div class="auth-options" role="group" aria-labelledby="model-connection-title">
+          <button type="button" class="auth-option" data-action="authorize" aria-controls="chatgpt-authorization" aria-expanded="false">
+            <span>ChatGPT 账号</span><small>使用设备码授权</small>
+          </button>
+          <button type="button" class="auth-option" data-action="show-api-key" aria-controls="openai-api-key-form" aria-expanded="false">
+            <span>OpenAI API Key</span><small>使用 OpenAI 平台密钥</small>
+          </button>
+          <button type="button" class="auth-option" data-action="show-custom-api" aria-controls="openai-api-key-form" aria-expanded="false">
+            <span>第三方 API</span><small>自定义地址和模型</small>
+          </button>
+        </div>
+        <div class="inset" id="chatgpt-authorization" data-view="authorization" hidden>
+          <strong>ChatGPT 设备码授权</strong>
+          <p class="small muted">在授权页输入下方设备码，完成后回到这里。工作台会自动更新状态。</p>
+          <code class="auth-code" data-view="device-code"></code>
+          <div class="actions">
+            <a class="link-button" data-view="device-url" target="_blank" rel="noopener noreferrer">打开授权页 ↗</a>
+            <button type="button" data-action="cancel-auth">取消授权</button>
+            <button type="button" data-action="copy-code" class="outline">复制设备码</button>
+          </div>
+          <p class="small muted" data-view="device-copy-status" role="status" hidden></p>
+        </div>
+        <p class="notice small" data-view="login-feedback" role="status" hidden></p>
+        <form class="inset connection-form" id="openai-api-key-form" data-view="api-key-form" method="post" hidden>
+          <div class="credential-fields" data-view="custom-api-fields" hidden>
+            <label for="custom-api-url">Base URL</label>
+            <input id="custom-api-url" name="baseUrl" type="url" maxlength="2048" placeholder="https://api.example.com/v1" aria-describedby="custom-api-url-hint" spellcheck="false">
+            <p id="custom-api-url-hint" class="small muted">填写服务商提供的完整 API 地址，包括所需的 /v1 等前缀。服务商需支持 Responses API。</p>
+          </div>
+          <div class="credential-fields">
+            <label for="openai-api-key" data-view="api-key-label">OpenAI API Key</label>
+            <input id="openai-api-key" name="apiKey" type="password" required maxlength="1024" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="credential-fields" data-view="custom-model-fields" hidden>
+            <div class="actions">
+              <button type="button" class="outline" data-action="test-custom-api">获取模型列表</button>
+            </div>
+            <p class="small muted" data-view="custom-api-feedback" role="status" hidden></p>
+            <div class="credential-fields" data-view="custom-model-list" hidden>
+              <label for="custom-api-model">默认模型 ID</label>
+              <select id="custom-api-model" aria-describedby="custom-model-hint" disabled><option value="">请选择默认模型</option></select>
+            </div>
+            <div class="credential-fields" data-view="manual-model" hidden>
+              <label for="custom-api-manual-model">默认模型 ID</label>
+              <input id="custom-api-manual-model" type="text" maxlength="256" placeholder="服务商提供的模型 ID" aria-describedby="custom-model-hint" spellcheck="false" disabled>
+            </div>
+            <p id="custom-model-hint" class="small muted">连接验证使用默认模型。打开 Codex 后可在输入框旁切换模型。</p>
+            <div class="credential-fields">
+              <label for="custom-api-extra-models">附加模型 ID（可选）</label>
+              <textarea id="custom-api-extra-models" rows="3" maxlength="4096" aria-describedby="custom-extra-models-hint" spellcheck="false" disabled></textarea>
+              <p id="custom-extra-models-hint" class="small muted">每行填写一个模型 ID，可补充服务商列表里缺少的模型。</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary" data-view="save-api-key">保存 API Key</button>
+            <button type="button" data-action="hide-api-key">取消</button>
+          </div>
+          <p class="notice small" data-view="api-key-feedback" role="status" hidden></p>
+        </form>
+      </section>
+      <section class="panel settings-panel" data-view="verify-actions" aria-labelledby="model-verification-title" hidden>
+        <h2 id="model-verification-title">验证连接</h2>
+        <p class="notice" data-view="setup-feedback" role="status" hidden></p>
+        <div class="actions">
+          <button type="button" class="outline" data-action="verify-setup">验证模型连接</button>
+          <button type="button" class="outline" data-view="setup-error" data-go="diagnostics" hidden>查看连接诊断</button>
+        </div>
+      </section>
+      <div class="page-actions" data-view="setup-actions" hidden>
+        <button type="button" class="primary" data-action="start">打开 Codex</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="diagnostics" aria-labelledby="dev-diagnostics-title" hidden>
+    <div class="page-title"><h1 id="dev-diagnostics-title" tabindex="-1">连接诊断</h1><p class="muted">检查工作台、Codex 服务和模型连接，定位连接异常。</p></div>
+    <p class="small muted diagnostic-zone" data-time-zone></p>
+    <div class="diagnostic-content">
+      <section class="panel diagnostic-summary" aria-labelledby="diagnostic-title">
+        <div role="status">
+          <h2 id="diagnostic-title" data-view="diagnostic-title">正在检查连接</h2>
+          <p data-view="diagnostic-message"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" data-action="open-diagnostics-codex" hidden>打开 Codex</button>
+          <button type="button" class="primary" data-action="verify-diagnostics" hidden>验证模型连接</button>
+          <button type="button" class="outline" data-action="refresh-diagnostics" hidden>刷新服务状态</button>
+          <button type="button" class="outline" data-view="diagnostic-setup" data-go="setup" hidden>打开模型设置</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="diagnostic-checks">
+        <div class="row"><h2 id="diagnostic-checks">检查项目</h2><span class="small muted" data-view="diagnostic-read" title="浏览器读取工作台状态接口的往返时间" hidden></span></div>
+        <dl>
+          <div class="row"><dt>工作台连接</dt><dd class="tag" data-view="diagnostic-workbench">待检查</dd></div>
+          <div class="row"><dt>执行主机</dt><dd data-view="diagnostic-host">待确认</dd></div>
+          <div class="row"><dt>工作台版本</dt><dd data-view="diagnostic-build">待确认</dd></div>
+          <div class="row" hidden><dt>构建时间</dt><dd data-view="diagnostic-built-at"></dd></div>
+          <div class="row"><dt>Codex 服务</dt><dd class="tag" data-view="app-server">待检查</dd></div>
+          <div class="row"><dt>模型连接方式</dt><dd class="tag" data-view="diagnostic-provider">待检查</dd></div>
+          <div class="row"><dt>模型响应</dt><dd class="tag" data-view="diagnostic-model-status">待验证</dd></div>
+          <div class="row"><dt>最近验证时间</dt><dd data-view="diagnostic-time">暂无验证记录</dd></div>
+        </dl>
+        <details data-view="diagnostic-details" hidden>
+          <summary>验证详情</summary>
+          <dl class="small">
+            <div class="row" hidden><dt>验证模型</dt><dd data-view="diagnostic-model-id"></dd></div>
+            <div class="row" hidden><dt>验证耗时</dt><dd data-view="diagnostic-duration"></dd></div>
+            <div class="row" hidden><dt>HTTP 状态</dt><dd data-view="diagnostic-http"></dd></div>
+          </dl>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  <dialog class="workbench-dialog" aria-labelledby="dev-desktop-title" aria-describedby="dev-desktop-description">
+    <header class="dialog-header desktop-header">
+      <span class="tool-icon" data-view="desktop-icon" aria-hidden="true">›_</span>
+      <div>
+        <h2 id="dev-desktop-title" data-view="desktop-title">连接 Codex 桌面版</h2>
+        <p id="dev-desktop-description" class="muted small">通过 SSH 打开远程项目目录</p>
+      </div>
+      <button type="button" class="dialog-close" data-action="close-desktop" aria-label="关闭" title="关闭" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="dialog-body desktop-body">
+      <p class="muted small" data-view="desktop-unavailable" hidden>尚未配置 SSH 主机。请联系工作台管理员。</p>
+      <div class="columns" data-view="desktop-fields">
+        <div class="desktop-field">
+          <label for="dev-desktop-host">SSH 主机</label>
+          <div class="desktop-input-row">
+            <input type="text" id="dev-desktop-host" readonly>
+            <button type="button" class="outline" data-copy="dev-desktop-host" aria-label="复制 SSH 主机">复制</button>
+          </div>
+        </div>
+        <div class="desktop-field">
+          <label for="dev-desktop-port">SSH 端口</label>
+          <div class="desktop-input-row">
+            <input type="text" id="dev-desktop-port" readonly>
+            <button type="button" class="outline" data-copy="dev-desktop-port" aria-label="复制 SSH 端口">复制</button>
+          </div>
+        </div>
+      </div>
+      <div class="desktop-field" data-view="desktop-project-field">
+        <label for="dev-desktop-project">远程项目目录</label>
+        <div class="desktop-input-row">
+          <textarea id="dev-desktop-project" rows="2" readonly></textarea>
+          <button type="button" class="outline" data-copy="dev-desktop-project" aria-label="复制远程项目目录">复制</button>
+        </div>
+      </div>
+      <ol class="small" data-view="desktop-steps">
+        <li data-view="desktop-step">在 ChatGPT 桌面端打开「设置 → 连接」，添加 SSH 主机。</li>
+        <li>连接 SSH 主机后，在桌面客户端选择远程项目目录。</li>
+      </ol>
+      <div class="row desktop-footer small">
+        <a data-view="desktop-guide" href="https://developers.openai.com/codex/remote-connections/" target="_blank" rel="noopener noreferrer">查看官方连接说明 ↗</a>
+        <span class="muted" data-view="copy-status" role="status"></span>
+      </div>
+    </div>
+  </dialog>
+  <template id="login-settings-template">
+    <dialog class="workbench-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+      <header class="dialog-header">
+        <h2 id="login-dialog-title">第三方登录设置</h2>
+        <button class="dialog-close" type="button" aria-label="关闭登录设置" autofocus>×</button>
+      </header>
+      <div class="dialog-body">
+        <p role="status" class="small muted"></p>
+        <button type="button" class="outline" name="retry" hidden>重试</button>
+        <form class="credential-fields" method="post" hidden>
+          <label>登录平台<select name="provider"><option value="feishu">飞书</option><option value="dingtalk">钉钉</option></select></label>
+          <div class="row">
+            <span class="tag"></span>
+            <a target="_blank" rel="noopener noreferrer">开放平台</a>
+          </div>
+          <label>授权回调地址<input name="callback" readonly></label>
+          <button type="button" class="outline" name="copy">复制回调地址</button>
+          <label><span></span><input name="clientId" required maxlength="256" autocomplete="off"></label>
+          <label><span></span><input name="clientSecret" type="password" required maxlength="512" autocomplete="new-password"></label>
+          <div class="actions">
+            <button type="submit" class="primary">保存应用</button>
+            <button type="button" class="outline" name="bind">授权并绑定所有者</button>
+            <button type="button" class="outline" name="unlink">解除账号绑定</button>
+            <button type="button" class="outline" name="remove">移除应用</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+  </template>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+.app-confirmation {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-dialog);
+  background: var(--app-panel);
+  color: var(--app-text);
+  box-shadow: var(--app-elevation-shadow);
+}
+.app-confirmation::backdrop {
+  background: rgba(0, 0, 0, .48);
+  backdrop-filter: blur(2px);
+}
+.app-confirmation form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: clamp(16px, 5vw, 20px);
+}
+.app-confirmation h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.app-confirmation p {
+  color: var(--app-text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.app-confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.app-confirmation-actions button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-control);
+  color: var(--app-text);
+  background: var(--app-panel);
+}
+.app-confirmation-actions button:hover {
+  background: var(--app-hover);
+}
+.app-confirmation-actions .app-confirmation-primary {
+  font-weight: 600;
+  color: var(--app-panel);
+  background: var(--app-text);
+  border-color: transparent;
+}
+.app-confirmation-actions .app-confirmation-primary:hover {
+  background: color-mix(in srgb, var(--app-text) 85%, var(--app-panel));
+}
+.app-confirmation-actions .app-confirmation-primary.danger {
+  color: var(--app-danger);
+  background: color-mix(in srgb, var(--app-danger) 12%, var(--app-panel));
+  border-color: color-mix(in srgb, var(--app-danger) 28%, var(--app-border-default));
+}
+.app-confirmation-actions .app-confirmation-primary.danger:hover {
+  background: color-mix(in srgb, var(--app-danger) 20%, var(--app-panel));
+}
+.app-field-error {
+  display: block;
+  color: var(--app-danger);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  overflow-wrap: anywhere;
+}
+[hidden] + .app-field-error { display: none; }
+@media (pointer: coarse) {
+  .app-confirmation-actions button { min-height: var(--touch-height); }
+}

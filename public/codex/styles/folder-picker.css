@@ -1,0 +1,59 @@
+.folder-dialog.fixed-project .folder-actions {
+  justify-content: flex-end;
+}
+.folder-dialog.browse-only :is(.folder-current, #folderSelection, #folderCreateOpen, .folder-confirm) {
+  display: none;
+}
+.folder-dialog.browse-only .folder-actions {
+  justify-content: flex-end;
+}
+#folderLocations:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+}
+#folderLocations button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: var(--radius-control);
+  color: var(--app-text-secondary);
+  font: var(--text-small) var(--mono);
+}
+#folderLocations button:hover { background: var(--app-hover); }
+#cloneFields[hidden] { display: none; }
+.folder-create {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+}
+.folder-create[hidden] {
+  display: none;
+}
+.folder-status {
+  padding: 6px 12px 0;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+}
+.folder-status[hidden] {
+  display: none;
+}
+.folder-card .folder-create input { flex-basis: 100px; }
+.folder-current {
+  align-self: flex-start;
+  margin: 6px 7px 0;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: var(--text-small);
+  color: var(--app-text-secondary);
+}
+.folder-current:hover,
+.folder-current:focus-visible {
+  background: var(--app-hover);
+  color: var(--app-text);
+}

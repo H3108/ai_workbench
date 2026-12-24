@@ -1,0 +1,100 @@
+@media (max-width: 720px) {
+  .settings-dialog {
+    inset: 46px 0 0;
+    height: calc(100dvh - 46px);
+  }
+  .settings-card {
+    grid-template-columns: minmax(176px, 42vw) minmax(0, 1fr);
+  }
+  .settings-nav {
+    padding-inline: 8px;
+  }
+  .settings-page {
+    padding: 28px 20px 36px;
+  }
+}
+@media (max-width: 480px) {
+  .settings-card {
+    display: block;
+  }
+  .settings-nav,
+  .settings-content {
+    height: 100%;
+  }
+  .settings-nav {
+    border-right: 0;
+    padding-inline: 12px;
+  }
+  .settings-nav-toolbar-spacer {
+    height: 10px;
+    flex-basis: 10px;
+  }
+  .settings-content {
+    display: none;
+  }
+  .settings-dialog[data-mobile-page='true'] .settings-nav {
+    display: none;
+  }
+  .settings-dialog[data-mobile-page='true'] .settings-content {
+    display: block;
+  }
+  .settings-dialog[data-mobile-page='true'] .settings-mobile-back {
+    display: inline-grid !important;
+  }
+  .settings-page {
+    width: 100%;
+    padding: 20px 16px 32px;
+  }
+  .settings-page-heading {
+    margin-bottom: 22px;
+  }
+  .settings-row:not(.settings-toggle-row) > span:last-child {
+    max-width: 52%;
+  }
+  .settings-row:has(> select) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 12px;
+  }
+  .settings-row:has(> select) > .settings-select,
+  #agentSettings .settings-row > select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .settings-row:not(.settings-toggle-row) > span:last-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: end;
+  }
+  .integration-row {
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 14px;
+  }
+  .integration-row-actions {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .integration-list-toolbar {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 480px), (pointer: coarse) {
+  .settings-nav-scroll button,
+  .settings-nav-back,
+  .settings-select,
+  .settings-page :is(.settings-mobile-back, .integration-row-actions button, .integration-list-toolbar button, #startWorkspaceReview, #settingsBrowserForm button) {
+    min-height: var(--touch-height);
+  }
+  .settings-page .settings-mobile-back { min-width: var(--touch-height); }
+  .settings-search { min-height: var(--touch-height); }
+  .settings-search input, .settings-select, #settingsBrowserUrl { font-size: var(--text-emphasis); }
+}
+
+.request-input { display: grid; gap: 12px; padding: 14px; width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.request-input label { display: grid; gap: 6px; }
+.request-input :is(input, select) { min-width: 0; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 6px; padding: 7px; }
+.request-input .approval-actions-main { justify-content: flex-end; }
+.request-choice-descriptions { display: grid; gap: 4px; padding-left: 18px; color: var(--app-text-secondary); font-size: var(--text-small); }

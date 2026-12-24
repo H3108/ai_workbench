@@ -1,0 +1,19 @@
+[Unit]
+Description=AI Workbench virtual desktop
+
+[Service]
+Type=notify
+NotifyAccess=all
+User=vps
+Group=vps
+RuntimeDirectory=ai-workbench-desktop
+RuntimeDirectoryMode=0700
+Environment=DISPLAY=:99 XAUTHORITY=/run/ai-workbench-desktop/Xauthority
+ExecStart=/bin/bash /usr/local/libexec/ai-workbench-desktop.sh
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

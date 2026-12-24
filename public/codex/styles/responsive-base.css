@@ -1,0 +1,151 @@
+@media (max-width: 1100px) {
+  .topbar {
+    grid-template-columns: var(--sidebar-w) 1fr;
+  }
+  .top-actions {
+    border-left: 0;
+  }
+}
+@container (max-width:420px) {
+  .approval-actions {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .approval-actions-main {
+    margin-left: 0;
+    align-items: flex-end;
+  }
+  .approval-leading {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --sidebar-w: min(275px, 30vw);
+  }
+  .app-shell {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    grid-template-rows: 48px minmax(0, 1fr);
+  }
+  .conversation-shell {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .topbar {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr) auto;
+  }
+  .thread-heading {
+    grid-column: 2;
+    padding-left: 14px;
+    min-width: 0;
+  }
+  .top-actions {
+    grid-column: 3;
+    padding: 0 6px;
+  }
+  .conversation {
+    width: 100%;
+    padding: 22px 13px 18px;
+  }
+  .composer-dock {
+    width: 100%;
+    padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+  .composer {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+  .composer-footer {
+    gap: 2px;
+    overflow: visible;
+  }
+  .composer-left {
+    flex: 1;
+    overflow: visible;
+  }
+  .composer-right {
+    flex: 0 0 auto;
+  }
+  .user-message {
+    max-width: 90%;
+  }
+  .utility-button span:not(.icon-slot),
+  #effortSelect {
+    display: none;
+  }
+  .workspace-button #workspaceName {
+    display: inline;
+    max-width: 76px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .workspace-button {
+    max-width: 120px;
+  }
+  .utility-button {
+    padding: 0 5px;
+  }
+  .select-button {
+    max-width: 115px;
+  }
+  .model-picker {
+    min-width: 0;
+  }
+  .model-trigger {
+    min-width: 0;
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+  .model-trigger > span:first-child {
+    display: none;
+  }
+  .model-menu {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 112px;
+    width: auto;
+    max-height: 55vh;
+  }
+  .context-label,
+  .context-ring {
+    display: none;
+  }
+  .folder-dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .folder-actions > span {
+    display: none;
+  }
+  .approval-card {
+    border-radius: 24px;
+  }
+  .approval-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .approval-actions-main {
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .approval-deny {
+    width: 100%;
+  }
+  .approval-split {
+    width: 100%;
+  }
+  .approval-split .approval-primary {
+    min-width: 0;
+    flex: 1;
+  }
+  .review-line {
+    grid-template-columns: 20px minmax(360px, 1fr);
+  }
+}

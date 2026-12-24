@@ -1,0 +1,157 @@
+/* Codex Desktop 26.707 shell tokens and panel layout. */
+:root {
+  color-scheme: light dark;
+  --app-main: light-dark(#fff, #181818);
+  --app-sidebar: light-dark(#f7f7f7, #202020);
+  --app-panel: var(--app-main);
+  --app-text: light-dark(#0d0d0d, #f2f2f2);
+  --app-text-secondary: color-mix(in srgb, var(--app-text) 65%, transparent);
+  --app-text-tertiary: color-mix(in srgb, var(--app-text) 52%, transparent);
+  --app-border: light-dark(color-mix(in oklab, var(--app-text) 5%, transparent), rgba(255, 255, 255, 0.055));
+  --app-border-default: light-dark(
+    color-mix(in oklab, var(--app-text) 8%, transparent),
+    rgba(255, 255, 255, 0.085)
+  );
+  --app-fog: light-dark(color-mix(in oklab, var(--app-text) 2.5%, transparent), rgba(255, 255, 255, 0.025));
+  --app-hover: light-dark(color-mix(in oklab, var(--app-text) 5%, transparent), rgba(255, 255, 255, 0.055));
+  --app-input: light-dark(#f7f7f7, #242424);
+  --app-link: light-dark(#175ea8, #9bb9e5);
+  --app-success: light-dark(#197443, #75ad8c);
+  --app-danger: light-dark(#a52f2a, #d17770);
+  --app-decoration-added: light-dark(#00a240, #40c977);
+  --app-decoration-deleted: light-dark(#ba2623, #fa423e);
+  --app-editor-added: light-dark(
+    color-mix(in oklab, #00a240 15%, transparent),
+    color-mix(in oklab, #40c977 23%, transparent)
+  );
+  --app-editor-deleted: light-dark(
+    color-mix(in oklab, #ba2623 15%, transparent),
+    color-mix(in oklab, #fa423e 23%, transparent)
+  );
+  --app-elevation-shadow: 0 8px 28px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.24));
+  --right-panel-w: 0px;
+  --bottom-panel-h: 0px;
+  --bg: var(--app-main);
+  --sidebar: var(--app-sidebar);
+  --surface: color-mix(in srgb, var(--app-main) 96%, var(--app-text));
+  --surface-raised: color-mix(in srgb, var(--app-main) 93%, var(--app-text));
+  --surface-hover: var(--app-hover);
+  --border: var(--app-border);
+  --border-strong: var(--app-border-default);
+  --text: var(--app-text);
+  --text-strong: var(--app-text);
+  --muted: var(--app-text-secondary);
+  --faint: var(--app-text-tertiary);
+  --selection: var(--app-hover);
+}
+:root[data-codex-theme='light'] {
+  color-scheme: light;
+}
+:root[data-codex-theme='dark'] {
+  color-scheme: dark;
+}
+:root[data-codex-text-size='large'] {
+  --codex-chat-font-size: calc(var(--text-dense) + 2px);
+  --codex-chat-code-font-size: calc(var(--text-small) + 2px);
+}
+:root[data-codex-text-size='extra-large'] {
+  --codex-chat-font-size: calc(var(--text-dense) + 4px);
+  --codex-chat-code-font-size: calc(var(--text-small) + 4px);
+}
+body.side-panel-open,
+body.summary-panel-open {
+  --right-panel-w: 340px;
+}
+body.review-split-open.side-panel-open {
+  --right-panel-w: min(40vw, 560px);
+}
+body.bottom-panel-open {
+  --bottom-panel-h: min(34vh, 300px);
+}
+body {
+  background: var(--app-main);
+  color: var(--app-text);
+}
+.app-shell {
+  grid-template-columns: var(--sidebar-w) minmax(440px, 1fr) var(--right-panel-w);
+  grid-template-rows: 46px minmax(0, 1fr) var(--bottom-panel-h);
+  background: var(--app-main);
+}
+.topbar {
+  height: 46px;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) auto;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-main);
+  backdrop-filter: none;
+}
+.window-brand {
+  border-right: 1px solid var(--app-border);
+}
+.top-actions {
+  gap: 2px;
+  padding: 0 8px;
+  border-left: 0;
+}
+.top-actions .icon-button[aria-pressed='true'] {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.sidebar {
+  grid-column: 1;
+  grid-row: 2/4;
+  border-right: 1px solid var(--app-border);
+  background: var(--app-sidebar);
+}
+.conversation-shell {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--app-main);
+}
+.conversation,
+.composer-dock {
+  background: var(--app-main);
+}
+.composer-dock {
+  border-top: 0;
+}
+.codex-interface-mark {
+  display: inline-grid;
+  place-items: center;
+  color: currentColor;
+  line-height: 0;
+}
+.codex-interface-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: none;
+}
+.window-codex-mark {
+  width: 20px;
+  height: 20px;
+  color: var(--app-text-secondary);
+}
+.assistant-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--app-text-secondary);
+  display: block;
+  background: none;
+  border-radius: 0;
+}
+.empty-codex-mark {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  color: color-mix(in srgb, var(--app-text) 30%, transparent);
+  display: block;
+}
+.empty-state h1 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: var(--weight-medium);
+  color: var(--app-text);
+}
+.empty-state p {
+  color: var(--app-text-tertiary);
+}

@@ -1,0 +1,59 @@
+.bottom-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bottom-panel[hidden] {
+  display: none;
+}
+.bottom-panel-tabs {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+.bottom-panel-tab {
+  height: 34px;
+  padding: 0 9px;
+  color: var(--text);
+  font-size: var(--text-small);
+}
+.bottom-panel-tabs .icon-button {
+  margin-left: auto;
+}
+.terminal-host {
+  font: var(--text-small)/1.35 var(--mono);
+}
+.terminal-placeholder {
+  color: var(--faint);
+}
+.mobile-device {
+  --sidebar-w: 0px;
+}
+.mobile-device .app-shell {
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: 46px minmax(0, 1fr) var(--bottom-panel-h);
+}
+.mobile-device .thread-heading {
+  grid-column: 2;
+  padding-left: 14px;
+  min-width: 0;
+}
+.mobile-device .top-actions {
+  grid-column: 3;
+  padding: 0 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .loading-shimmer {
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+  .approval-card.entering {
+    animation: none;
+  }
+}

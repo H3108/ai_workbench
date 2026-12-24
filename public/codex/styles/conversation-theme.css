@@ -1,0 +1,363 @@
+.message-text code {
+  border-color: var(--app-border-default);
+  background: color-mix(in srgb, var(--app-text) 6%, var(--app-main));
+  color: var(--app-text);
+}
+.message-text pre {
+  border-color: var(--app-border-default);
+  background: color-mix(in srgb, var(--app-text) 6%, var(--app-main));
+  color: var(--app-text);
+}
+.message-text pre code {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.message-text a {
+  color: var(--app-link);
+}
+.message-text .file-citation {
+  display: inline;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--app-link);
+  font: inherit;
+  text-decoration: none;
+}
+.message-text .file-citation:hover {
+  text-decoration: underline;
+}
+.message-text .file-citation:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.message-text .image-citation {
+  cursor: zoom-in;
+}
+.message-image-grid,
+.generated-image-grid,
+.activity-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 8px;
+  width: 100%;
+  white-space: normal;
+}
+.message-image-grid,
+.generated-image-grid {
+  margin: 10px 0 2px;
+}
+.message-image-button {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--app-border-default);
+  border-radius: 10px;
+  background: var(--app-fog);
+  color: inherit;
+  line-height: 0;
+  cursor: zoom-in;
+}
+.message-image-button:hover {
+  border-color: color-mix(in srgb, var(--app-text) 20%, transparent);
+  background: var(--app-hover);
+}
+.message-image-button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--app-link) 70%, transparent);
+  outline-offset: 2px;
+}
+.message-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(520px, 65vh);
+  margin: auto;
+  object-fit: contain;
+}
+.message-image-unavailable {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 6px 9px;
+  border: 1px solid var(--app-border-default);
+  border-radius: 8px;
+  background: var(--app-fog);
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+  line-height: 18px;
+}
+.assistant-generated-image {
+  min-width: 0;
+}
+.generated-image-pending {
+  width: max-content;
+  max-width: 100%;
+  color: var(--app-text-secondary);
+  font-size: var(--codex-chat-font-size);
+  line-height: 20px;
+}
+.message-text th {
+  background: var(--app-fog);
+}
+.activity-item.settled:not(.command-activity) {
+  color: color-mix(in oklab, var(--app-text) 40%, transparent);
+}
+.activity-item.settled:not(.command-activity) .activity-motion {
+  color: color-mix(in oklab, var(--app-text) 30%, transparent);
+}
+.activity-item:hover .activity-motion {
+  color: var(--app-text);
+}
+.activity-item.error,
+.activity-item.error .activity-motion {
+  color: var(--danger);
+}
+.file-change-head,
+.load-older:hover {
+  background: var(--app-hover);
+}
+.activity-output {
+  border-color: var(--app-border-default);
+  background: color-mix(in srgb, var(--app-text) 6%, var(--app-main));
+  color: var(--app-text);
+}
+.activity-item.command-activity {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.activity-item.command-activity:hover {
+  background: transparent;
+}
+.activity-item.command-activity.error {
+  color: var(--app-text-secondary);
+}
+.activity-item.command-activity:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--app-text) 24%, transparent);
+  outline-offset: 2px;
+}
+.activity-item.command-activity .activity-copy {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+.activity-item.command-activity .activity-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.activity-command-icon,
+.activity-command-chevron {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--app-text-tertiary);
+}
+.activity-command-icon .icon-slot,
+.activity-command-icon .icon-slot svg {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+}
+.activity-command-chevron {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition:
+    transform 0.16s ease,
+    opacity 0.16s ease;
+}
+.activity-command-chevron .icon-slot,
+.activity-command-chevron .icon-slot svg {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+}
+.activity-item.command-activity:hover .activity-command-chevron,
+.activity-item.command-activity:focus-visible .activity-command-chevron,
+.activity-item.command-activity.expanded .activity-command-chevron {
+  opacity: 1;
+}
+.activity-item.command-activity.expanded .activity-command-chevron {
+  transform: rotate(90deg);
+}
+.activity-item.reasoning-activity {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 4px;
+}
+.activity-item.reasoning-activity[role='button'] {
+  cursor: pointer;
+}
+.activity-item.reasoning-activity:hover {
+  background: transparent;
+}
+.activity-reasoning-chevron {
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  color: var(--app-text-tertiary);
+  transition:
+    transform 0.16s ease,
+    opacity 0.16s ease;
+}
+.activity-reasoning-chevron .icon-slot,
+.activity-reasoning-chevron .icon-slot svg {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+}
+.activity-item.reasoning-activity[role='button']:hover .activity-reasoning-chevron,
+.activity-item.reasoning-activity[role='button']:focus-visible .activity-reasoning-chevron,
+.activity-item.reasoning-activity.expanded[role='button'] .activity-reasoning-chevron {
+  opacity: 1;
+}
+.activity-item.reasoning-activity.expanded .activity-reasoning-chevron {
+  transform: rotate(90deg);
+}
+.activity-output.reasoning-output {
+  max-height: 140px;
+  margin: 2px 0 6px;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+  color: var(--app-text);
+  font: var(--codex-chat-font-size)/21px var(--ui);
+  white-space: normal;
+}
+.activity-output.command-shell-wrap {
+  margin: 4px 0 6px 22px;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--app-text);
+  white-space: normal;
+}
+.activity-output.activity-image-output {
+  max-height: none;
+  overflow: visible;
+  margin: 8px 0 8px 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  white-space: normal;
+}
+.activity-image-grid {
+  max-width: 680px;
+}
+.activity-image-grid .message-image {
+  max-height: 360px;
+}
+.activity-item.image-activity {
+  cursor: pointer;
+}
+.activity-item.image-activity:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--app-text) 24%, transparent);
+  outline-offset: 2px;
+}
+.command-shell {
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--app-text) 12%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--app-text) 6%, var(--app-main));
+}
+.command-shell-command {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 32px 0 8px;
+  color: var(--app-text-tertiary);
+  font: var(--text-small)/18px var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.command-shell-command > span {
+  flex: 0 0 auto;
+  margin-right: 1ch;
+  color: var(--app-text-tertiary);
+  user-select: none;
+}
+.command-shell-command code {
+  display: -webkit-box;
+  min-width: 0;
+  max-height: 36px;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.command-shell-output {
+  max-height: 144px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-border-default) transparent;
+}
+.command-output-toggle {
+  margin: 4px 8px;
+  padding: 2px 4px;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+}
+.command-shell-output pre {
+  min-width: 100%;
+  width: max-content;
+  min-height: 18px;
+  margin: 0;
+  padding: 8px;
+  color: var(--app-text);
+  font: 600 var(--text-small)/18px var(--mono);
+  white-space: pre;
+}
+.command-shell-output pre.empty {
+  width: 100%;
+  color: var(--app-text-tertiary);
+  font-weight: 400;
+}
+.command-shell-footer {
+  min-height: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 2px 10px 4px;
+  color: var(--app-text-tertiary);
+  font-size: var(--text-dense);
+  line-height: 20px;
+}
+.command-shell-footer .icon-slot,
+.command-shell-footer .icon-slot svg {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+}
+.load-older {
+  background: var(--app-fog);
+  color: var(--app-text-secondary);
+}
+.plus {
+  color: var(--app-success);
+}
+.minus {
+  color: var(--app-danger);
+}
+.toast {
+  border-color: var(--app-border-default);
+  background: var(--app-panel);
+  color: var(--app-text);
+  box-shadow: var(--app-elevation-shadow);
+}

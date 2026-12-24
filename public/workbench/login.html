@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 云开发工作台</title>
+  <link rel="icon" href="/assets/workbench-logo.png" type="image/png" sizes="128x128">
+  <link rel="stylesheet" href="/design-tokens.css">
+  <link rel="stylesheet" href="/login.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body>
+  <aside class="studio" aria-label="AI Workbench">
+    <div class="brand"><img src="/assets/workbench-logo.png" width="40" height="40" alt="">AI Workbench</div>
+    <svg class="illustration" viewBox="0 0 640 570" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="glass" x2=".85" y2="1">
+          <stop stop-color="#80ffcd"/><stop offset=".48" stop-color="#1abf9b"/><stop offset="1" stop-color="#056258"/>
+        </linearGradient>
+        <linearGradient id="face" x2=".9" y2="1">
+          <stop stop-color="#104a45"/><stop offset="1" stop-color="#052c30"/>
+        </linearGradient>
+        <linearGradient id="edge">
+          <stop stop-color="#0a8072"/><stop offset=".48" stop-color="#4fd6ab"/><stop offset=".51" stop-color="#1d987b"/><stop offset="1" stop-color="#07575b"/>
+        </linearGradient>
+        <pattern id="grid" width="84" height="44" patternUnits="userSpaceOnUse">
+          <path d="M0 22 42 0 84 22 42 44Z" stroke="#88ffdd" stroke-opacity=".14"/>
+          <circle cx="42" cy="0" fill="#a1ffe0" r="1.6" opacity=".45"/>
+        </pattern>
+        <filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+        <g id="layer" stroke="#75e1bd" stroke-linejoin="round">
+          <path d="M142 348v21q0 10 16 18l140 73q22 11 44 0l140-73q16-8 16-18v-21Z" fill="url(#edge)"/>
+          <path d="M158 332l140-73q22-11 44 0l140 73q32 16 0 33l-140 73q-22 11-44 0l-140-73q-32-17 0-33Z" fill="url(#face)"/>
+          <path d="m184 383 41 21m9 5 5 3" stroke-width="4" stroke-linecap="round" stroke="#bcffdf"/>
+        </g>
+        <path id="spark" d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12" fill="#c4ffe1"/>
+      </defs>
+      <rect width="640" height="570" fill="url(#grid)"/>
+      <g stroke="#66dfbe" stroke-linecap="round" stroke-width="1.5">
+        <path d="m-20 348 136 71q10 6 20 0l52-27M422 418l66 35q14 7 28 0l142-75M130 558l135-71v-46M526 567l-128-67v-77" stroke-dasharray="5 6"/>
+        <path d="m-5 254 123 64v31l58 30m284-4 80-41v-36l120-63"/>
+        <g fill="#b6ffdd"><circle cx="118" cy="318" r="4"/><circle cx="540" cy="298" r="4"/><circle cx="265" cy="487" r="4"/><circle cx="398" cy="500" r="4"/></g>
+      </g>
+      <use href="#layer" y="49"/>
+      <ellipse cx="320" cy="392" rx="137" ry="50" fill="#30ffc5" filter="url(#glow)"/>
+      <use href="#layer"/>
+      <path d="M167 347 320 267 473 347 320 428Z" fill="url(#glass)" stroke="#95ffdb"/>
+      <ellipse cx="321" cy="346" rx="103" ry="35" fill="#8affcd" filter="url(#glow)"/>
+      <g transform="translate(200 184) skewY(-23)">
+        <rect x="12" y="9" width="242" height="195" rx="22" fill="url(#edge)" stroke="#5ae4ba" stroke-width="2"/>
+        <rect width="242" height="195" rx="22" fill="url(#face)" stroke="#a1ffda" stroke-width="3"/>
+        <path d="M1 45H241" stroke="#539988"/>
+        <g fill="#77e6bc"><circle cx="25" cy="23" r="5"/><circle cx="43" cy="23" r="5" opacity=".7"/><circle cx="61" cy="23" r="5" opacity=".45"/></g>
+        <path d="M84 157a30 30 0 0 1-4-60 42 42 0 0 1 81 5 28 28 0 0 1-1 55Z" stroke="#ebfff6" stroke-width="8" stroke-linejoin="round"/>
+        <path d="m99 109 14 12-14 12m28 0h18" stroke="#70f6bf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(92 180) skewY(24)">
+        <rect x="-6" y="5" width="78" height="74" rx="15" fill="#147662" stroke="#52c7a4"/>
+        <rect width="78" height="74" rx="15" fill="url(#glass)" stroke="#caffdd" stroke-width="2"/>
+        <path d="m24 28-10 9 10 9m30-18 10 9-10 9M45 18 33 56" stroke="#053f3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(473 197) skewY(-24)" stroke="#aaffd5">
+        <rect x="6" y="5" width="75" height="76" rx="15" fill="#10816f"/>
+        <rect width="75" height="76" rx="15" fill="url(#face)" stroke-width="2"/>
+        <g stroke-width="4"><circle cx="25" cy="21" r="5"/><circle cx="25" cy="56" r="5"/><circle cx="52" cy="21" r="5"/><path d="M25 26v25m27-25c0 18-27 5-27 22"/></g>
+      </g>
+      <use href="#spark" x="166" y="121"/><use href="#spark" x="506" y="103"/><use href="#spark" x="84" y="398"/><use href="#spark" x="548" y="406"/>
+    </svg>
+    <div class="studio-title">云开发工作台</div>
+  </aside>
+  <main class="login-card" aria-labelledby="login-title">
+    <header>
+      <h1 id="login-title">登录</h1>
+      <p class="hint" id="login-description" hidden></p>
+    </header>
+    <p id="session-notice" role="status" hidden>已退出登录</p>
+    <p id="loading" role="status">正在检查登录状态…</p>
+    <p id="login-feedback" role="alert" hidden></p>
+    <button id="retry" type="button" hidden>重试</button>
+    <div id="login-methods" hidden>
+      <div id="login-switch" role="group" aria-label="登录方式" hidden>
+        <button type="button" id="cloud-option" aria-controls="cloud-login" aria-pressed="true">使用云账号</button>
+        <button type="button" id="password-option" aria-controls="password-form" aria-pressed="false">使用实例密码</button>
+      </div>
+      <form id="cloud-login" method="post" hidden>
+        <label for="cloud-username">云账号 <span class="demo">本地演示</span></label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg>
+          <input id="cloud-username" name="username" autocomplete="off" required maxlength="80">
+        </div>
+        <label for="cloud-password">密码</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+          <input id="cloud-password" name="password" type="password" autocomplete="off" required maxlength="256">
+          <button type="button" id="toggle-cloud" aria-controls="cloud-password" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        </div>
+        <button id="cloud-button" type="submit" class="primary" aria-label="使用演示账号登录">登录</button>
+      </form>
+      <form id="password-form" method="post" hidden>
+        <input type="hidden" name="username" autocomplete="username" value="admin">
+        <label for="instance-password">实例密码</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+          <input id="instance-password" type="password" name="password" autocomplete="current-password" aria-describedby="login-feedback" required maxlength="256">
+          <button type="button" id="toggle-password" aria-controls="instance-password" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        </div>
+        <label for="confirm-password" id="confirm-label" hidden>再次输入密码</label>
+        <input id="confirm-password" type="password" autocomplete="new-password" aria-describedby="login-feedback" maxlength="256" hidden>
+        <p class="hint" id="password-requirements" hidden>密码至少需要 12 个字符。</p>
+        <button class="primary" type="submit" id="password-submit">登录</button>
+      </form>
+      <section class="platforms" aria-labelledby="platforms-title" hidden>
+        <h2 id="platforms-title">其他登录方式</h2>
+        <div class="platform-actions">
+          <button data-login-provider="feishu" type="button" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00b8d9" d="M2 4c2 3 7 6 15 8l-7 5C5 15 2 10 2 4Z"/><path fill="#3370ff" d="M1 10c6 5 12 4 19-1l-4 8C12 24 3 20 1 10Z"/><path fill="#00c889" d="M9 13c5-2 7-10 11-10 2 0 2 2 4 2l-3 2c-2 4-6 6-12 6Z"/></svg>
+            飞书登录</button>
+          <button data-login-provider="dingtalk" type="button" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1677ff"/><path fill="#fff" d="m4 4 15 4-4 7h2l-7 7 1-5H9l2-3c-3 0-4-2-4-3l6 1C9 10 6 11 5 8l8 2C9 8 5 8 4 4Z"/></svg>
+            钉钉登录</button>
+        </div>
+        <p id="provider-note" role="status" class="hint" hidden></p>
+      </section>
+      <details id="binding-help" hidden>
+        <summary>首次使用飞书或钉钉？</summary>
+        <p class="hint">请先登录工作台，再绑定用于登录的账号。</p>
+        <div class="binding-links">
+          <a href="/accounts?provider=feishu" data-bind-provider="feishu" hidden>绑定飞书</a>
+          <a href="/accounts?provider=dingtalk" data-bind-provider="dingtalk" hidden>绑定钉钉</a>
+        </div>
+      </details>
+      <p id="login-unavailable" hidden>请联系工作台管理员开通登录方式。</p>
+    </div>
+  </main>
+</body>
+</html>

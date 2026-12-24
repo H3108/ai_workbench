@@ -1,0 +1,1 @@
+export function verifyFixtureModel<T>(origin: string, run?: (model: string, requestedModels: string[], responses: unknown[]) => T | Promise<T>, options?: { discoveredModels?: unknown[]; extraModels?: string[]; beforeResponse?: (payload: unknown) => void | Promise<void> }): Promise<T>;

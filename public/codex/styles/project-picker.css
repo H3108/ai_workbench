@@ -1,0 +1,337 @@
+.composer-workspace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 40px;
+  margin: 0 12px -8px;
+  padding: 0 12px 8px;
+  border-radius: 15px 15px 0 0;
+  background: var(--app-fog);
+  color: var(--app-text-secondary);
+}
+.composer-workspace[hidden],
+.composer-project-menu[hidden],
+.composer-project-option[hidden] {
+  display: none;
+}
+.composer-workspace-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: var(--text-small);
+}
+.composer-workspace .icon-slot {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.composer-project-control {
+  max-width: 190px;
+  padding: 0 5px;
+}
+.composer-project-control[hidden] {
+  display: none;
+}
+.composer-project-control #composerProjectLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--app-text-secondary);
+}
+.composer-project-menu {
+  position: absolute;
+  z-index: 46;
+  bottom: calc(100% + 3px);
+  left: var(--project-menu-left, 0px);
+  width: min(262px, 100%);
+  max-height: var(--project-menu-max-height, calc(100dvh - 16px));
+  padding: 6px;
+  border: 1px solid var(--app-border-default);
+  border-radius: 17px;
+  background: var(--app-panel);
+  box-shadow: var(--app-elevation-shadow);
+  color: var(--app-text);
+  font-size: var(--text-small);
+}
+.composer-project-menu:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.composer-project-menu > :is(.composer-project-search, .composer-project-actions) { flex: none; }
+.composer-project-search {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 8px 4px;
+  padding: 3px 0 8px;
+  border-bottom: 1px solid var(--app-border-default);
+  color: var(--app-text-tertiary);
+}
+.composer-project-search input {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--app-text);
+}
+.composer-project-options {
+  min-height: 0;
+  max-height: min(260px, 42vh);
+  overflow: auto;
+}
+.composer-project-actions {
+  margin: 4px 8px 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--app-border-default);
+}
+.composer-project-actions .composer-project-option {
+  padding-inline: 0;
+}
+.composer-project-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 29px;
+  padding: 4px 8px;
+  border-radius: 18px;
+  text-align: left;
+}
+.composer-project-option:hover,
+.composer-project-option:focus-visible {
+  background: var(--app-hover);
+}
+.composer-project-option-label small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+}
+.composer-project-option-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+.composer-project-option .project-option-check {
+  margin-left: auto;
+}
+.composer-project-option .project-option-check[hidden] {
+  display: none;
+}
+.composer-project-empty {
+  padding: 8px;
+  color: var(--app-text-tertiary);
+}
+.project-create-dialog {
+  width: min(520px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-dialog);
+  background: var(--app-panel);
+  color: var(--app-text);
+  box-shadow: var(--app-elevation-shadow);
+  overscroll-behavior: contain;
+}
+.project-create-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.14);
+}
+.project-create-dialog.editing::backdrop {
+  background: rgba(0, 0, 0, 0.2);
+}
+.project-create-dialog form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: clamp(16px, 5vw, 20px);
+}
+.project-create-header,
+.project-source-heading,
+.project-create-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.project-create-header h2 {
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+.project-create-header .icon-button {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+.project-name-field {
+  min-height: var(--control-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--app-border-default);
+  border-radius: 12px;
+  background: var(--app-panel);
+  overflow: hidden;
+}
+.project-name-field:focus-within {
+  outline: 2px solid var(--app-link);
+  outline-offset: -2px;
+}
+.project-name-field > .icon-slot {
+  color: var(--app-text-secondary);
+}
+.project-create-dialog.editing .project-name-field {
+  min-height: 40px;
+  gap: 0;
+}
+.project-create-dialog.editing .project-name-field > .icon-slot {
+  align-self: stretch;
+  flex-basis: 28px;
+  height: auto;
+  margin-right: 8px;
+  justify-items: start;
+  border-right: 1px solid var(--app-border-default);
+}
+.project-create-dialog.editing .project-name-field > .icon-slot svg {
+  width: 15px;
+  height: 15px;
+}
+.project-name-field input {
+  min-width: 0;
+  flex: 1;
+  padding: var(--space-2) 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--app-text);
+  line-height: var(--leading-control);
+}
+.project-source-heading {
+  font-size: var(--text-small);
+}
+#projectSourceHost {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--app-text-tertiary);
+}
+#projectSourceHost[hidden],
+.project-source-panel [hidden] {
+  display: none;
+}
+.project-source-panel {
+  border: 1px solid var(--app-border-default);
+  border-radius: 12px;
+  background: var(--app-panel);
+  overflow: hidden;
+}
+.project-source-empty {
+  min-height: 102px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+}
+.project-source-empty button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+#projectSourceRows {
+  max-height: min(250px, 38dvh);
+  overflow: auto;
+}
+.project-source-row {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--app-border-default);
+  font-size: var(--text-small);
+}
+.project-source-row > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.project-source-row .icon-slot {
+  color: var(--app-text-tertiary);
+}
+.project-source-primary {
+  padding: 4px 8px;
+  border: 1px solid var(--app-border-default);
+  border-radius: 10px;
+  color: var(--app-text-secondary);
+}
+.project-source-row .icon-button {
+  width: 22px;
+  height: 22px;
+}
+.project-source-add {
+  width: 100%;
+  border: 0;
+  text-align: left;
+}
+.project-source-add:hover,
+.project-source-empty button:hover {
+  background: var(--app-hover);
+}
+.project-create-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.project-create-actions button {
+  min-height: 36px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-control);
+  font-size: var(--text-small);
+}
+#projectEditRemove {
+  margin-right: auto;
+  color: var(--app-danger);
+  background: color-mix(in srgb, var(--app-danger) 14%, var(--app-panel));
+}
+#projectEditRemove:hover {
+  background: color-mix(in srgb, var(--app-danger) 22%, var(--app-panel));
+}
+#projectCreateCancel {
+  color: var(--app-text);
+}
+#projectCreateCancel:hover { background: var(--app-hover); }
+#projectCreateSubmit {
+  background: var(--app-text);
+  color: var(--app-panel);
+}
+#projectCreateSubmit:disabled {
+  opacity: 0.5;
+}
+#projectCreateError {
+  font-size: var(--text-small);
+  color: var(--app-danger);
+  overflow-wrap: anywhere;
+}

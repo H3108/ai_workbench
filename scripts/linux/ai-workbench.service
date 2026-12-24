@@ -1,0 +1,29 @@
+[Unit]
+Description=AI Workbench
+Wants=ai-workbench-desktop.service
+After=network.target ai-workbench-desktop.service
+StartLimitIntervalSec=120
+StartLimitBurst=10
+
+[Service]
+User=vps
+Group=vps
+WorkingDirectory=/opt/ai-workbench/current
+Environment=HOST=127.0.0.1 PORT=8787 SHELL=/bin/bash
+Environment=AI_WORKBENCH_STATE_DIR=/var/lib/ai-workbench AI_WORKBENCH_ATTACHMENT_DIR=/var/lib/ai-workbench/attachments
+Environment=AI_WORKBENCH_COMPUTER_DISPLAY=:99 XAUTHORITY=/run/ai-workbench-desktop/Xauthority
+EnvironmentFile=/etc/ai-workbench/service.env
+ExecStart=/usr/local/bin/bun dist/server.js
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=15
+KillMode=mixed
+UMask=0077
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=150
+
+[Install]
+WantedBy=multi-user.target

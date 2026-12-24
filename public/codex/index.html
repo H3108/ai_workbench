@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>if(matchMedia('(pointer:coarse), (max-width:480px)').matches||navigator.maxTouchPoints>0)document.documentElement.classList.add('mobile-device')</script>
+<meta name="theme-color" content="#181818">
+<title>Codex · AI Workbench</title>
+<script>
+(() => {
+  const current = localStorage.getItem('ai-workbench-locale');
+  const legacy = localStorage.getItem('codex-webui-locale');
+  const preference = current || legacy || 'system';
+  const chinese = preference === 'zh-CN' ||
+    (preference === 'system' && navigator.languages.some(language => /^zh(?:-|$)/i.test(language)));
+  document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+  document.documentElement.classList.add('i18n-pending');
+})();
+</script>
+<link rel="icon" href="/assets/workbench-logo.png" type="image/png" sizes="128x128">
+<link rel="stylesheet" href="/style.css">
+<script src="/auth-bootstrap.js" type="module"></script>
+</head>
+<body>
+<section class="password-gate" id="codexStartup" aria-label="Codex">
+  <div class="password-login">
+    <span id="codexStartupMark" aria-hidden="true"></span>
+    <p id="codexStartupStatus" role="status">Checking login status…</p>
+    <p id="codexStartupError" role="alert" hidden></p>
+    <button id="codexStartupRetry" type="button" hidden>Retry</button>
+  </div>
+</section>
+<section class="password-gate" id="passwordGate" aria-label="Workbench login" hidden>
+  <form class="password-login" id="passwordLoginForm">
+    <span id="passwordCodexMark"></span>
+    <h1 id="passwordTitle">Log in</h1>
+    <label class="sr-only" for="passwordInput">Password</label>
+    <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password" required>
+    <label class="sr-only" for="passwordConfirmInput">Confirm password</label>
+    <input id="passwordConfirmInput" type="password" placeholder="Confirm password" autocomplete="new-password" required hidden>
+    <div class="password-error" id="passwordError" role="alert" hidden></div>
+    <button id="passwordLoginButton" type="submit">Log in</button>
+  </form>
+</section>
+<div id="app" class="app-shell" hidden>
+  <header class="topbar">
+    <div class="window-brand">
+      <button class="icon-button mobile-sidebar-toggle" id="toggleSidebar" type="button" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar"><span class="icon-slot" data-icon="panelLeft"></span></button>
+      <div class="sidebar-product" id="productModeButton"><strong>Codex</strong></div>
+      <button class="sidebar-toolbar-button" id="sidebarSearchButton" type="button" title="Search" aria-label="Search chats" aria-expanded="false" aria-controls="sidebarSearchPanel"><span class="icon-slot" data-icon="search"></span></button>
+      <div class="sidebar-search-panel" id="sidebarSearchPanel" hidden>
+        <label class="sidebar-search-field"><span class="icon-slot" data-icon="search"></span><input id="threadSearch" type="search" placeholder="Search chats" aria-label="Search chats"></label>
+        <button class="sidebar-search-close" id="sidebarSearchClose" type="button" title="Close search" aria-label="Close search"><span class="icon-slot" data-icon="x"></span></button>
+      </div>
+    </div>
+    <div class="thread-heading"><span id="threadTitle">New task</span><button id="threadPath" class="thread-path" type="button" aria-label="Switch project" hidden></button></div>
+    <div class="top-actions">
+      <button class="icon-button" id="toggleBottomPanel" title="Toggle terminal panel" aria-controls="bottomPanel" aria-expanded="false" aria-pressed="false"><span class="icon-slot" data-icon="panelBottom"></span></button>
+      <button class="icon-button" id="toggleSummaryPanel" title="Toggle summary" aria-controls="summaryPanel" aria-expanded="false" aria-pressed="false"><span class="icon-slot" data-icon="info"></span></button>
+      <button class="icon-button" id="toggleSidePanel" title="Toggle side panel" aria-controls="sidePanel" aria-expanded="false" aria-pressed="false"><span class="icon-slot" data-icon="panelRight"></span></button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a class="sidebar-row workbench-link" href="/"><span class="icon-slot" data-icon="chevronLeft"></span><span>Return to workbench</span></a>
+      <button type="button" class="sidebar-row new-task" id="newTask"><span class="icon-slot" data-icon="squarePen"></span><span>New chat</span><kbd data-shortcut-key="K">⌘K</kbd></button>
+    </div>
+    <div class="sidebar-scroll">
+      <span id="projectName" hidden></span><span id="projectPath" hidden></span>
+      <div class="thread-list" id="threadList"><div class="list-state">Connecting to Codex…</div></div>
+      <button type="button" id="threadListMore" class="thread-action-button sidebar-list-more" hidden>Load more</button>
+    </div>
+    <div class="sidebar-footer">
+      <div class="account-menu" id="accountMenu" hidden>
+        <div class="account-menu-identity"><span class="account-menu-avatar account-initials" id="accountMenuAvatar">?</span><span><strong id="accountMenuName">Settings</strong><small id="accountMenuSubtitle"></small></span></div>
+        <div class="account-menu-separator"></div>
+        <button type="button" class="account-menu-row" id="accountProfile"><span class="icon-slot" data-icon="userRound"></span><span>Profile</span></button>
+        <button type="button" class="account-menu-row" id="accountUsage"><span class="icon-slot" data-icon="info"></span><span>Usage</span></button>
+        <button type="button" class="account-menu-row" id="accountSettings"><span class="icon-slot" data-icon="wrench"></span><span>Settings</span></button>
+        <button type="button" class="account-menu-row" id="accountShortcuts"><span class="icon-slot" data-icon="command"></span><span>Keyboard shortcuts</span></button>
+        <div class="account-menu-separator"></div>
+        <div class="account-menu-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Connecting</span></div>
+        <button type="button" class="account-menu-row" id="accountLogout"><span class="icon-slot" data-icon="logOut"></span><span>Log out</span></button>
+      </div>
+      <div class="sidebar-footer-row">
+        <button class="account-button" id="accountButton" type="button" aria-expanded="false" aria-controls="accountMenu">
+          <span class="account-avatar account-initials" id="accountAvatar">?</span>
+          <span class="account-button-copy"><strong id="accountName">Settings</strong><small id="accountFooterMeta" aria-hidden="true"></small></span>
+        </button>
+        <div class="sidebar-usage" id="sidebarUsage" role="group" aria-label="Usage" hidden>
+          <div class="sidebar-usage-row" data-usage-window data-duration="300" data-label="5 hours"><span>5 hours</span><span class="sidebar-usage-value" data-usage-value></span></div>
+          <div class="sidebar-usage-row" data-usage-window data-duration="10080" data-label="Weekly"><span>Weekly</span><span class="sidebar-usage-value" data-usage-value></span></div>
+        </div>
+        <button class="sidebar-help-button" id="sidebarHelpButton" type="button" title="Help" aria-label="Help" aria-expanded="false" aria-controls="sidebarHelpMenu"><span class="icon-slot" data-icon="circleHelp"></span></button>
+      </div>
+      <div class="sidebar-help-menu" id="sidebarHelpMenu" hidden>
+        <button type="button" id="sidebarHelpSettings"><span class="icon-slot" data-icon="wrench"></span><span>Settings</span></button>
+        <button type="button" id="sidebarHelpShortcuts"><span class="icon-slot" data-icon="command"></span><span>Keyboard shortcuts</span></button>
+        <a href="https://developers.openai.com/codex/" target="_blank" rel="noopener noreferrer"><span class="icon-slot" data-icon="circleHelp"></span><span>Help</span></a>
+      </div>
+      <span id="threadSource" hidden>local</span>
+    </div>
+  </aside>
+  <main class="conversation-shell">
+    <section class="conversation" id="conversation">
+      <div class="empty-state" id="emptyState">
+        <span id="emptyCodexMark"></span>
+        <h1>What should we build?</h1>
+      </div>
+    </section>
+    <div class="composer-dock">
+      <div id="composerConnectionStatus" class="composer-connection-status" role="status" hidden>Connection to Codex was lost. Reconnecting…</div>
+      <div class="composer-workspace" id="composerWorkspace" hidden>
+        <span class="composer-workspace-host"><span class="icon-slot" data-icon="monitor"></span><span id="composerHostLabel">Server</span></span>
+        <button type="button" class="composer-text-button composer-project-control" id="composerProjectButton" aria-label="Select project" aria-controls="composerProjectMenu" aria-expanded="false"><span class="icon-slot" data-icon="folderOpen"></span><span id="composerProjectLabel">Select project</span><span class="icon-slot chevron" data-icon="chevronDown"></span></button>
+        <div class="composer-project-menu" id="composerProjectMenu" hidden>
+          <label class="composer-project-search"><span class="icon-slot" data-icon="search"></span><input id="composerProjectSearch" type="search" aria-label="Search projects" placeholder="Search projects" autocomplete="off"></label>
+          <div id="composerProjectOptions" class="composer-project-options"></div>
+          <div class="composer-project-actions">
+            <button type="button" class="composer-project-option" id="composerOpenFolder"><span class="icon-slot" data-icon="folderOpen"></span><span>Open existing folder</span></button>
+            <button type="button" class="composer-project-option" id="composerAddProject"><span class="icon-slot" data-icon="plus"></span><span>New project</span></button>
+            <button type="button" class="composer-project-option" id="composerClone"><span class="icon-slot" data-icon="gitBranch"></span><span>Clone Git repository</span></button>
+            <button type="button" class="composer-project-option" id="projectlessOption"><span class="icon-slot" data-icon="x"></span><span>Don't work in a project</span><span id="composerProjectlessCheck" class="icon-slot project-option-check" data-icon="check" hidden></span></button>
+          </div>
+        </div>
+      </div>
+      <form class="composer" id="composer">
+        <div class="composer-autocomplete" id="composerAutocomplete" role="listbox" aria-label="Composer suggestions" hidden></div>
+        <button class="composer-goal" type="button" id="composerGoal" hidden>
+          <span class="icon-slot" data-icon="check"></span>
+          <span id="composerGoalText"></span><small id="composerGoalStatus"></small>
+        </button>
+        <section id="composerQueue" class="composer-queue" aria-label="Queued messages" hidden>
+          <div class="composer-queue-header">
+            <span id="composerQueueStatus" role="status">Queued messages</span>
+            <button id="composerQueueResume" type="button" hidden>Resume</button>
+          </div>
+          <ul id="composerQueueItems" class="composer-queue-items"></ul>
+        </section>
+        <div class="composer-context-tray" id="composerContextTray" aria-label="Attached context" hidden></div>
+        <div class="composer-upload-status" id="composerUploadStatus" hidden>
+          <span data-upload-label role="status"></span>
+          <progress max="100" aria-label="Upload progress"></progress>
+        </div>
+        <section id="composerDelivery" class="composer-queue" hidden>
+          <div class="composer-queue-header"><span role="status" id="composerDeliveryStatus"></span><button type="button" id="composerDeliveryCheck">Check delivery</button><button type="button" id="composerDeliveryRestore">Restore draft</button><button type="button" id="composerDeliveryConfirm">Mark as sent</button></div>
+        </section>
+        <textarea id="prompt" rows="1" placeholder="Do anything" aria-label="Task prompt"></textarea>
+        <div class="composer-footer">
+          <div class="composer-left">
+            <input type="file" id="composerFileInput" multiple hidden>
+            <input type="file" id="composerFolderInput" webkitdirectory multiple hidden>
+            <button type="button" class="composer-circle-button add-control" id="composerAddButton" data-composer-control="add" title="Add" aria-label="Add" aria-haspopup="listbox" aria-controls="composerAutocomplete" aria-expanded="false"><span class="icon-slot" data-icon="plus"></span></button>
+            <div class="permission-picker" id="permissionPicker" data-composer-control="approval">
+              <button type="button" class="composer-text-button approval-control" id="modeButton" title="Change permissions" aria-haspopup="menu" aria-expanded="false"><span class="icon-slot" data-icon="shield"></span><span class="control-label">Ask for approval</span><span class="icon-slot chevron" data-icon="chevronDown"></span></button>
+              <div class="permission-menu" id="permissionMenu" role="menu" aria-label="How should Codex actions be approved?" hidden>
+                <div class="permission-options" id="permissionOptions"></div>
+              </div>
+            </div>
+          </div>
+          <div class="composer-right">
+            <span class="context-usage" id="contextUsage" role="img" tabindex="0" aria-label="Context usage" hidden>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <circle class="context-usage-track" cx="6" cy="6" r="5" pathLength="100"></circle>
+                <circle class="context-usage-progress" cx="6" cy="6" r="5" pathLength="100"></circle>
+              </svg>
+            </span>
+            <div class="model-picker composer-model-control" id="modelPicker" data-composer-control="model">
+              <button type="button" class="composer-text-button model-trigger" id="modelButton" data-codex-intelligence-trigger aria-haspopup="dialog" aria-controls="modelMenu" aria-expanded="false"><span id="modelLabel">Loading models…</span><span id="effortLabel" hidden></span></button>
+              <div class="model-menu" id="modelMenu" role="dialog" aria-label="Model and reasoning effort" hidden></div>
+              <select id="effortSelect" hidden></select>
+            </div>
+            <button type="button" class="composer-text-button composer-queue-add" id="composerQueueAdd" hidden>Queue</button>
+            <button class="send-button" id="sendButton" data-composer-control="send" type="submit" title="Send message" aria-label="Send message" disabled><span class="icon-slot" data-icon="arrowUp"></span></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <aside class="side-panel" id="sidePanel" hidden>
+    <div class="side-panel-toolbar">
+      <div class="side-panel-tabs" role="tablist" aria-label="Task side panel">
+        <button class="side-panel-tab active" id="newTab" type="button" role="tab" aria-selected="true" data-side-panel-tab="launcher">New tab</button>
+        <button class="side-panel-tab" id="reviewTab" type="button" role="tab" aria-selected="false" data-side-panel-tab="review">Review <span id="changeCount" hidden></span></button>
+        <button class="side-panel-tab" id="utilityTab" type="button" role="tab" aria-selected="false" data-side-panel-tab="utility" hidden></button>
+      </div>
+      <div class="side-panel-tools">
+        <button class="icon-button small" id="openSidePanelTab" type="button" title="Open side panel tab"><span class="icon-slot" data-icon="plus"></span></button>
+        <button class="icon-button small" title="Close panel" id="closeSidePanel" type="button"><span class="icon-slot" data-icon="x"></span></button>
+      </div>
+    </div>
+    <span class="sr-only" id="sidePanelTitle">New tab</span>
+    <section class="side-panel-launcher" id="sidePanelLauncher" role="tabpanel">
+      <div class="side-panel-launcher-list">
+        <button class="side-panel-launcher-action" type="button" data-side-panel-action="review"><span class="icon-slot" data-icon="fileDiff"></span><span>Review</span></button>
+        <button class="side-panel-launcher-action" type="button" data-side-panel-action="terminal"><span class="icon-slot" data-icon="terminal"></span><span>Terminal</span></button>
+        <button class="side-panel-launcher-action" type="button" data-side-panel-action="browser"><span class="icon-slot" data-icon="globe"></span><span>Browser</span></button>
+        <button class="side-panel-launcher-action" type="button" data-side-panel-action="files"><span class="icon-slot" data-icon="folderOpen"></span><span>Files</span></button>
+        <button class="side-panel-launcher-action" type="button" data-side-panel-action="side-task"><span class="icon-slot" data-icon="messageSquare"></span><span>Side task</span></button>
+      </div>
+    </section>
+    <section class="review-panel-content" id="reviewPanelContent" role="tabpanel" hidden>
+      <div id="changesPanel">
+        <div class="change-summary"><span id="changeSummary">No changes yet</span><span class="review-stats" id="reviewStats"></span><button class="icon-button small" title="Toggle word wrap" id="reviewWrap"><span class="icon-slot" data-icon="wrapText"></span></button><button class="icon-button small" title="Collapse all diffs" id="reviewExpand"><span class="icon-slot" data-icon="chevronsUp"></span></button><button class="icon-button small" title="Switch to split diff" id="reviewMode"><span class="icon-slot" data-icon="columns2"></span></button><button class="icon-button small" title="Undo changes" id="reviewPatch"><span class="icon-slot" data-icon="undo"></span></button></div>
+        <div class="change-list" id="changeList"><div class="panel-empty">Changes made by Codex will appear here.</div></div>
+      </div>
+    </section>
+    <section class="side-panel-browser" id="browserPanel" role="tabpanel" hidden aria-label="Browser">
+      <div class="browser-toolbar">
+        <div class="browser-nav" aria-label="Browser navigation">
+          <button class="icon-button small" id="browserBack" type="button" title="Go back" aria-label="Go back" disabled><span class="icon-slot" data-icon="chevronLeft"></span></button>
+          <button class="icon-button small" id="browserForward" type="button" title="Go forward" aria-label="Go forward" disabled><span class="icon-slot" data-icon="chevronRight"></span></button>
+          <button class="icon-button small" id="browserRefresh" type="button" title="Refresh page" aria-label="Refresh page" disabled><span class="icon-slot" data-icon="refreshCw"></span></button>
+        </div>
+        <form class="browser-address-form" id="browserAddressForm">
+          <span class="icon-slot" data-icon="globe" aria-hidden="true"></span>
+          <label class="sr-only" for="browserUrl">Browser URL</label>
+          <input id="browserUrl" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Enter URL" aria-describedby="browserStatusText">
+          <button class="browser-go" type="submit" title="Go to URL" aria-label="Go to URL"><span class="icon-slot" data-icon="arrowUp"></span></button>
+        </form>
+        <a class="icon-button small browser-external" id="browserOpenExternal" title="Open in new tab" aria-label="Open in new tab" target="_blank" rel="noopener noreferrer" hidden><span class="icon-slot" data-icon="monitor"></span></a>
+      </div>
+      <div class="browser-status" id="browserStatus" role="status" aria-live="polite">
+        <span class="browser-status-dot" aria-hidden="true"></span><span id="browserStatusText">Ready</span>
+        <button class="thread-action-button browser-agent-toggle" id="browserAgentToggle" type="button" hidden>Agent browser</button>
+      </div>
+      <section class="runtime-view" id="browserAgentView" hidden>
+        <p id="browserAgentStatus" role="status"></p>
+        <div class="runtime-meta" id="browserAgentMeta"></div>
+        <details class="runtime-tabs" id="browserAgentTabs" hidden><summary>Browser tabs</summary><ul></ul></details>
+        <img id="browserAgentImage" alt="Browser screenshot" hidden>
+      </section>
+      <div class="browser-frame-shell" id="browserFrameShell">
+        <div class="browser-empty" id="browserEmpty"><span class="icon-slot" data-icon="globe"></span><strong>Enter a URL to browse</strong><span>Pages stay in their original site context. Some sites do not allow embedding.</span></div>
+        <iframe id="browserFrame" title="Embedded browser page" loading="eager" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-downloads allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts" hidden></iframe>
+        <div class="browser-loading" id="browserLoading" hidden><span class="icon-slot" data-icon="loaderCircle"></span><span>Loading page…</span></div>
+      </div>
+      <div class="browser-notice" id="browserNotice" role="alert" hidden>
+        <span class="icon-slot" data-icon="triangleAlert"></span>
+        <div><strong id="browserNoticeTitle">Page could not be embedded</strong><p id="browserNoticeDescription"></p></div>
+        <a id="browserNoticeExternal" target="_blank" rel="noopener noreferrer" hidden>Open externally</a>
+      </div>
+    </section>
+    <section class="side-panel-terminal" id="sideTerminalPanel" role="tabpanel" hidden aria-label="Terminal">
+      <div class="terminal-status" id="sideTerminalHostStatus"><span role="status">Connecting terminal…</span><button type="button" hidden>Reconnect terminal</button></div>
+      <div class="terminal-host side-terminal-host" id="sideTerminalHost" data-connected="false"></div>
+    </section>
+    <section class="side-task-panel" id="sideTaskPanel" role="tabpanel" hidden aria-label="Side tasks">
+      <div class="integration-list-toolbar">
+        <button id="openSideTaskParent" class="thread-action-button" type="button" hidden>Back to parent chat</button>
+        <button id="createSideTask" class="thread-action-button" type="button" disabled>New side task</button>
+      </div>
+      <p id="sideTaskStatus" class="integration-list-status" role="status"></p>
+      <div class="side-task-list" id="sideTaskList"><div class="side-task-empty">Side tasks started by this chat will appear here.</div></div>
+    </section>
+    <section class="side-panel-files" id="filesPanel" role="tabpanel" aria-label="Files" hidden>
+      <div class="files-panel-root" id="filesPanelRoot" hidden></div>
+      <div id="filesTree"></div>
+    </section>
+  </aside>
+  <aside class="summary-panel" id="summaryPanel" hidden>
+    <div class="summary-panel-toolbar"><strong>Summary</strong><button class="icon-button small" title="Close summary" id="closeSummaryPanel" type="button"><span class="icon-slot" data-icon="x"></span></button></div>
+    <div class="summary-panel-scroll">
+      <section class="summary-section">
+        <h2 class="summary-section-title">Environment</h2>
+        <div class="summary-row"><span class="icon-slot" data-icon="folderOpen"></span><span id="summaryWorkspace"></span></div>
+        <div class="summary-row"><span class="icon-slot" data-icon="gitBranch"></span><span id="summaryBranch">Local workspace</span></div>
+      </section>
+      <section class="summary-section">
+        <h2 class="summary-section-title">Scheduled</h2>
+        <div id="summarySchedules" role="status"></div>
+        <details id="scheduleEditor">
+          <summary>Schedule a task</summary>
+          <form id="scheduleForm">
+            <label class="integration-editor-field">Task prompt<textarea id="schedulePrompt" rows="3" maxlength="10000" required></textarea></label>
+            <label class="integration-editor-field">Start time<input id="scheduleStart" type="datetime-local" step="1" required></label>
+            <label class="integration-editor-field">Repeat every (minutes, 0 for once)<input id="scheduleRepeat" type="number" min="0" max="525600" value="0" required></label>
+            <button class="thread-action-button" type="submit">Schedule</button>
+          </form>
+        </details>
+        <div id="scheduleStatus" class="summary-empty" role="status"></div>
+      </section>
+      <section class="summary-section">
+        <h2 class="summary-section-title">Computer Use</h2>
+        <div class="summary-empty" id="computerRuntimeStatus">Computer Use needs a connected desktop runtime.</div>
+        <div class="runtime-meta" id="computerRuntimeMeta"></div>
+        <div class="runtime-actions" id="computerRuntimeActions">
+          <button type="button" class="thread-action-button" id="computerRuntimeRefresh">Refresh desktop</button>
+          <button type="button" class="thread-action-button" id="computerRuntimeReconnect">Reconnect desktop</button>
+        </div>
+        <img class="runtime-desktop-image" id="computerRuntimeImage" alt="Desktop screenshot" hidden>
+      </section>
+      <section class="summary-section">
+        <h2 class="summary-section-title">Plan</h2>
+        <div id="summaryPlan" aria-live="polite"></div>
+      </section>
+      <section class="summary-section">
+        <h2 class="summary-section-title">Side tasks</h2>
+        <div class="summary-empty" id="summarySideTasks">No side tasks</div>
+      </section>
+      <section class="summary-section">
+        <h2 class="summary-section-title">Sources</h2>
+        <div class="summary-empty" id="summarySource"></div>
+      </section>
+    </div>
+  </aside>
+  <section class="bottom-panel" id="bottomPanel" aria-label="Bottom panel" hidden>
+    <div class="bottom-panel-tabs"><button class="bottom-panel-tab active" id="bottomPanelTab" type="button">New tab</button><button class="icon-button small" id="closeBottomPanel" type="button" title="Close bottom panel"><span class="icon-slot" data-icon="x"></span></button></div>
+    <div class="bottom-panel-launcher" id="bottomPanelLauncher"><button type="button" data-bottom-panel-action="terminal"><span class="icon-slot" data-icon="terminal"></span><span>Terminal</span></button><button type="button" data-bottom-panel-action="browser"><span class="icon-slot" data-icon="globe"></span><span>Browser</span></button><button type="button" data-bottom-panel-action="files"><span class="icon-slot" data-icon="folderOpen"></span><span>Files</span></button></div>
+    <div class="terminal-status" id="terminalHostStatus" hidden><span role="status">Connecting terminal…</span><button type="button" hidden>Reconnect terminal</button></div>
+    <div class="terminal-host" id="terminalHost" data-connected="false" hidden></div>
+    <div class="bottom-panel-utility" id="bottomPanelUtility" hidden><span class="icon-slot" id="bottomPanelIcon"></span><div><h2 id="bottomPanelUtilityTitle"></h2><p id="bottomPanelDescription"></p></div><button id="bottomPanelAction" type="button" hidden></button></div>
+  </section>
+</div>
+<div id="sidebarProjectMenu" class="sidebar-project-menu" popover aria-label="Project actions">
+  <button type="button" data-project-action="new-chat"><span class="icon-slot" data-icon="squarePen"></span><span>New chat in project</span></button>
+  <button type="button" data-project-action="pin"></button>
+  <button type="button" data-project-action="edit"><span class="icon-slot" data-icon="wrench"></span><span>Edit project</span></button>
+  <button type="button" data-project-action="folders"><span class="icon-slot" data-icon="folderOpen"></span><span>Browse project folders</span></button>
+  <button type="button" data-project-action="archive"><span class="icon-slot" data-icon="archiveBox"></span><span>Archive project chats</span></button>
+  <button type="button" data-project-action="remove"><span class="icon-slot" data-icon="x"></span><span>Remove project</span></button>
+</div>
+<div id="sidebarProjectDetails" class="sidebar-project-menu sidebar-project-details" popover role="group" aria-labelledby="sidebarProjectDetailsName">
+  <div class="sidebar-project-details-heading">
+    <span class="icon-slot" data-icon="folderOpen"></span>
+    <strong id="sidebarProjectDetailsName"></strong>
+    <button id="sidebarProjectDetailsPin" type="button"></button>
+  </div>
+  <div class="sidebar-project-detail-row" id="sidebarProjectChatSummary" hidden>
+    <span class="icon-slot" data-icon="messageSquare"></span><span id="sidebarProjectChatCounts" aria-live="polite"></span>
+  </div>
+  <button class="sidebar-project-detail-row" id="sidebarProjectDetailsFolder" type="button">
+    <span class="icon-slot" data-icon="folderOpen"></span><span id="sidebarProjectDetailsPath"></span>
+  </button>
+  <button class="sidebar-project-detail-row" id="sidebarProjectDetailsEdit" type="button">
+    <span class="icon-slot" data-icon="gear"></span><span>Edit project</span>
+  </button>
+</div>
+
+<dialog class="project-create-dialog" id="projectCreateDialog" aria-labelledby="projectCreateTitle">
+  <form id="projectCreateForm">
+    <div class="project-create-header">
+      <h2 id="projectCreateTitle">Create project</h2>
+      <button type="button" class="icon-button" id="projectCreateClose" aria-label="Close"><span class="icon-slot" data-icon="x"></span></button>
+    </div>
+    <label class="project-name-field">
+      <span class="icon-slot" data-icon="folderOpen" aria-hidden="true"></span>
+      <input id="projectCreateName" type="text" aria-label="Project name" placeholder="Project name" maxlength="128" autocomplete="off" autofocus>
+    </label>
+    <div class="project-source-heading"><span>Source folders</span><span id="projectSourceHost" hidden><span class="icon-slot" data-icon="monitor"></span><span id="projectSourceHostLabel">Server</span></span></div>
+    <div class="project-source-panel" id="projectSourcePanel">
+      <div class="project-source-empty" id="projectSourceEmpty">
+        <span id="projectSourceHint">Add a folder on the server</span>
+        <button type="button" id="projectSourceAddFirst"><span class="icon-slot" data-icon="folderPlus"></span><span>Add</span></button>
+      </div>
+      <div id="projectSourceRows" hidden></div>
+      <button type="button" class="project-source-row project-source-add" id="projectSourceAddMore" hidden><span class="icon-slot" data-icon="folderPlus"></span><span>Add folder</span></button>
+    </div>
+    <p id="projectCreateError" role="alert" hidden></p>
+    <div class="project-create-actions">
+      <button type="button" id="projectEditRemove" hidden>Remove project</button>
+      <button type="button" id="projectCreateCancel">Cancel</button>
+      <button type="submit" id="projectCreateSubmit">Create project</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="folder-dialog" id="folderDialog" aria-labelledby="folderTitle" aria-describedby="folderHint">
+  <form method="dialog" class="folder-card">
+    <div class="folder-head"><div><strong id="folderTitle">Project</strong><span id="folderHint">Choose where new tasks should work.</span></div><button class="icon-button" value="cancel" aria-label="Close"><span class="icon-slot" data-icon="x"></span></button></div>
+    <div class="folder-path-row" id="cloneFields" hidden><input type="url" id="cloneUrl" aria-label="Public HTTPS repository URL" placeholder="https://github.com/owner/repo.git" maxlength="512" spellcheck="false" autocomplete="off"></div>
+    <div class="folder-path-row"><button type="button" class="icon-button" id="folderUp" title="Parent folder"><span class="icon-slot" data-icon="arrowUp"></span></button><input id="folderPathInput" aria-label="Project folder" spellcheck="false" autocomplete="off" autofocus></div>
+    <div id="folderLocations" hidden></div>
+    <div class="folder-status" id="folderStatus" role="status" hidden></div>
+    <button type="button" class="folder-current" id="folderSelectCurrent" hidden>Select current folder</button>
+    <div class="folder-list" id="folderList"><div class="list-state">Loading folders…</div></div>
+    <div class="folder-create" id="folderCreate" hidden><input id="folderNameInput" aria-label="Folder name" placeholder="Folder name" maxlength="128"><button type="button" class="folder-cancel" id="folderCreateCancel">Cancel</button><button type="button" class="folder-confirm" id="folderCreateConfirm">Create</button></div>
+    <div class="folder-actions"><button type="button" class="folder-cancel" id="folderCreateOpen" disabled>New folder</button><span class="sr-only" id="folderSelection" aria-live="polite">No folder selected</span><button value="cancel" class="folder-cancel" id="folderCancel">Cancel</button><button type="button" class="folder-confirm" id="folderConfirm" disabled>Use folder</button></div>
+  </form>
+</dialog>
+<dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="settings-card">
+    <aside class="settings-nav" aria-label="Settings">
+      <strong class="sr-only" id="settingsTitle">Settings</strong>
+      <div class="settings-nav-toolbar-spacer" aria-hidden="true"></div>
+      <button class="settings-nav-back" id="closeSettingsNav" type="button"><span class="icon-slot" data-icon="chevronLeft"></span><span>Back to app</span></button>
+      <label class="settings-search"><span class="icon-slot" data-icon="search"></span><input id="settingsSearch" type="search" aria-label="Search settings" placeholder="Search settings…" autocomplete="off"><button class="settings-search-clear icon-button small" id="clearSettingsSearch" type="button" aria-label="Clear settings search" hidden><span class="icon-slot" data-icon="x"></span></button></label>
+      <div class="settings-nav-scroll" id="settingsNavScroll">
+        <section class="settings-nav-group" data-settings-group="personal"><h2>Personal</h2><button type="button" class="active" data-settings-page="general-settings"><span class="icon-slot" data-icon="wrench"></span><span>General</span></button><button type="button" data-settings-page="appearance"><span class="icon-slot" data-icon="monitor"></span><span>Appearance</span></button><button type="button" data-settings-page="agent"><span class="icon-slot" data-icon="terminal"></span><span>Configuration</span></button><button type="button" data-settings-page="profile"><span class="icon-slot" data-icon="userRound"></span><span>Profile</span></button><button type="button" data-settings-page="usage"><span class="icon-slot" data-icon="info"></span><span>Usage</span></button><button type="button" data-settings-page="keyboard-shortcuts"><span class="icon-slot" data-icon="command"></span><span>Keyboard shortcuts</span></button></section>
+        <section class="settings-nav-group" data-settings-group="integrations"><h2>Integrations</h2><button type="button" data-settings-page="plugins-settings"><span class="icon-slot" data-icon="wrench"></span><span>Plugins</span></button><button type="button" data-settings-page="skills-settings"><span class="icon-slot" data-icon="file"></span><span>Skills</span></button><button type="button" data-settings-page="browser-use"><span class="icon-slot" data-icon="globe"></span><span>Browser</span></button></section>
+        <section class="settings-nav-group" data-settings-group="coding"><h2>Coding</h2><button type="button" data-settings-page="connections"><span class="icon-slot" data-icon="monitor"></span><span>Connections</span></button><button type="button" data-settings-page="code-review"><span class="icon-slot" data-icon="fileDiff"></span><span>Code review</span></button><button type="button" data-settings-page="git-settings"><span class="icon-slot" data-icon="gitBranch"></span><span>Git</span></button><button type="button" data-settings-page="hooks-settings"><span class="icon-slot" data-icon="wrench"></span><span>Hooks</span></button><button type="button" data-settings-page="worktrees"><span class="icon-slot" data-icon="list"></span><span>Worktrees</span></button></section>
+        <section class="settings-nav-group" data-settings-group="archived"><h2>Archived</h2><button type="button" data-settings-page="data-controls"><span class="icon-slot" data-icon="list"></span><span>Archived chats</span></button></section>
+        <div class="settings-nav-empty" id="settingsNavEmpty" hidden>No results found</div>
+      </div>
+    </aside>
+    <main class="settings-content" id="settingsContent">
+      <section class="settings-page" data-settings-content="general-settings">
+        <header class="settings-page-heading"><button class="settings-mobile-back icon-button" id="settingsMobileBack" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1 id="settingsPageTitle">General</h1></header>
+        <div class="settings-section-title">Permissions</div>
+        <label class="settings-row settings-toggle-row" id="settingsAutoReviewRow">
+          <span><strong>Auto-review</strong><small>Show “Approve for me” in the composer</small></span>
+          <input id="settingsAutoReviewToggle" type="checkbox">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+        <label class="settings-row settings-toggle-row" id="settingsFullAccessRow">
+          <span><strong>Full access</strong><small>Show unrestricted access in the composer</small></span>
+          <input id="settingsFullAccessToggle" type="checkbox">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+        <div class="settings-row"><span><strong>Selected mode</strong><small>Permission mode used for new turns</small></span><span id="settingsPermissionValue">Ask for approval</span></div>
+        <div class="settings-row"><span><strong>Project</strong><small>Working folder used for new chats</small></span><span id="settingsProjectValue"></span></div>
+        <div class="settings-row"><span><strong>Project roots</strong><small>Server directories available to the folder picker</small></span><span id="settingsProjectRootsValue"></span></div>
+        <div class="settings-section-title settings-section-spaced">Chat</div>
+        <label class="settings-row settings-select-row"><span><strong>Follow-up messages</strong><small>What Enter does while Codex is working</small></span><select id="followUpBehavior" class="settings-select"><option value="steer">Steer</option><option value="queue">Queue</option></select></label>
+        <div class="settings-section-title settings-section-spaced">Notifications</div>
+        <label class="settings-row settings-toggle-row" id="settingsTaskNotifyRow">
+          <span><strong>Task notifications</strong><small>Show a browser notification when a task ends in the background</small><small id="settingsTaskNotifyStatus" role="status">Notifications off</small></span>
+          <input id="settingsTaskNotifyToggle" type="checkbox" aria-describedby="settingsTaskNotifyStatus">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+        <div class="settings-section-title settings-section-spaced">Appearance</div>
+        <label class="settings-row settings-select-row"><span><strong>Language</strong><small>Interface language</small></span><select class="settings-select" id="languageSelect"><option value="system">System default</option><option value="zh-CN">简体中文</option><option value="en">English</option></select></label>
+      </section>
+      <section class="settings-page" data-settings-content="profile" hidden><header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Profile</h1></header><div class="settings-account-identity"><span class="account-avatar account-initials" id="settingsAccountAvatar">?</span><span><strong id="settingsAccountName">Settings</strong><small id="settingsAccountMeta"></small></span></div></section>
+      <section class="settings-page" data-settings-content="appearance" hidden>
+        <header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Appearance</h1></header>
+        <label class="settings-row settings-select-row"><span><strong>Theme</strong></span><select class="settings-select" id="appearanceTheme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label class="settings-row settings-select-row"><span><strong>Chat text size</strong></span><select class="settings-select" id="appearanceTextSize"><option value="standard">Default</option><option value="large">Large</option><option value="extra-large">Extra Large</option></select></label>
+      </section>
+      <section class="settings-page" id="settingsUsage" data-settings-content="usage" hidden>
+        <header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Usage</h1></header>
+        <div class="settings-row settings-readonly-row" data-usage-window data-duration="300" data-label="5 hours" hidden><span><strong>5 hours</strong><small>Remaining</small></span><span data-usage-value></span></div>
+        <div class="settings-row settings-readonly-row" data-usage-window data-duration="10080" data-label="Weekly" hidden><span><strong>Weekly</strong><small>Remaining</small></span><span data-usage-value></span></div>
+        <p id="settingsUsageEmpty">Usage is currently unavailable</p>
+      </section>
+      <section class="settings-page" data-settings-content="code-review" hidden>
+        <header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Code review</h1></header>
+        <label class="settings-row settings-select-row"><span><strong>Diff view</strong></span><select id="settingsDiffView" class="settings-select"><option value="unified">Unified</option><option value="split">Split</option></select></label>
+        <label class="settings-row settings-select-row"><span><strong>Review target</strong><small>Review changes in the current Git workspace</small></span><select id="workspaceReviewTarget" class="settings-select"><option value="uncommittedChanges">Uncommitted changes</option><option value="baseBranch">Compare with a branch</option><option value="commit">Review a commit</option></select></label>
+        <label class="settings-row" id="workspaceReviewRefRow" hidden><span id="workspaceReviewRefLabel">Branch</span><input id="workspaceReviewRef" aria-labelledby="workspaceReviewRefLabel" class="settings-select" list="workspaceReviewRefs" maxlength="250" spellcheck="false"><datalist id="workspaceReviewRefs"></datalist></label>
+        <div class="settings-row"><button type="button" class="thread-action-button" id="startWorkspaceReview">Start review</button></div>
+        <p id="workspaceReviewStatus" class="integration-list-status" role="status"></p>
+      </section>
+      <section class="settings-page" data-settings-content="keyboard-shortcuts" hidden><header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Keyboard shortcuts</h1></header><div class="shortcut-row"><span>New chat</span><kbd data-shortcut-key="K">⌘K</kbd></div><div class="shortcut-row"><span>Toggle bottom panel</span><kbd data-shortcut-key="J">⌘J</kbd></div><div class="shortcut-row"><span>Search chats</span><kbd data-shortcut-key="Shift+F">⌘⇧F</kbd></div><div class="shortcut-row"><span>Open settings</span><kbd data-shortcut-key=",">⌘,</kbd></div><div class="shortcut-row"><span>Select project</span><kbd data-shortcut-key="Shift+P">⌘⇧P</kbd></div></section>
+      <section class="settings-page" data-settings-content="data-controls" hidden>
+        <header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Archived chats</h1></header>
+        <div id="archivedThreads"></div>
+        <p id="archivedStatus" role="status"></p>
+        <button type="button" id="archivedMore" class="thread-action-button" hidden>Load more</button>
+      </section>
+      <section class="settings-page" data-settings-content="integration-list" hidden>
+        <header class="settings-page-heading">
+          <button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button>
+          <h1 id="integrationListTitle"></h1>
+        </header>
+        <div class="integration-list-toolbar">
+          <button type="button" id="integrationEdit" class="thread-action-button" hidden></button>
+          <button type="button" id="integrationReloadMcp" class="thread-action-button" hidden>Reload MCP configuration</button>
+          <button type="button" id="integrationRefresh" class="thread-action-button">Refresh</button>
+        </div>
+        <div id="integrationWorkspaceActions" class="integration-list-toolbar"></div>
+        <p id="integrationListSummary" class="integration-list-status"></p>
+        <div id="integrationListItems"></div>
+        <p id="integrationListStatus" class="integration-list-status" role="status"></p>
+        <div id="integrationDetails" class="integration-list-status"></div>
+        <p id="integrationMcpNotice" class="integration-list-status" role="status" hidden></p>
+        <button type="button" id="integrationMore" class="thread-action-button" hidden>Load more</button>
+      </section>
+      <section class="settings-page" data-settings-content="agent" hidden><header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Configuration</h1></header>
+        <div id="agentSettings">
+          <label class="settings-row"><strong>Model</strong><select class="settings-select" id="settingsModel"></select></label>
+          <label class="settings-row"><strong>Reasoning effort</strong><select class="settings-select" id="settingsEffort"></select></label>
+          <div class="settings-row settings-readonly-row"><strong>Approval</strong><span id="settingsApproval"></span></div>
+          <div id="settingsSearchMode"></div>
+        </div>
+      </section>
+      <section class="settings-page" data-settings-content="browser-use" hidden><header class="settings-page-heading"><button class="settings-mobile-back icon-button" type="button" aria-label="Back to settings"><span class="icon-slot" data-icon="chevronLeft"></span></button><h1>Browser</h1></header>
+        <p id="settingsRuntimeStatus">Open a site in the Browser panel. Agent control needs a connected browser runtime.</p>
+        <div class="settings-section-title settings-section-spaced">Runtime controls</div>
+        <label class="settings-row settings-toggle-row"><span><strong>Browser Agent</strong><small>Allow Codex to operate the server browser</small></span><input id="settingsBrowserAgentToggle" type="checkbox"><span class="settings-switch" aria-hidden="true"></span></label>
+        <label class="settings-row settings-toggle-row"><span><strong>Computer Use</strong><small>Allow Codex to operate the configured desktop</small></span><input id="settingsComputerUseToggle" type="checkbox"><span class="settings-switch" aria-hidden="true"></span></label>
+        <label class="settings-row"><span><strong>Allowed browser origins</strong><small>One complete HTTP or HTTPS origin per line. Empty allows normal web origins.</small></span><textarea id="settingsBrowserOrigins" rows="3" spellcheck="false" placeholder="https://example.com"></textarea></label>
+        <label class="settings-row settings-select-row"><span><strong>Browser sessions</strong><small>Maximum simultaneous server browser sessions</small></span><select id="settingsBrowserSessions" class="settings-select"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option></select></label>
+        <label class="settings-row settings-select-row"><span><strong>Runtime timeout</strong><small>Maximum duration for one operation</small></span><select id="settingsRuntimeTimeout" class="settings-select"><option value="30000">30 seconds</option><option value="60000">60 seconds</option><option value="90000">90 seconds</option><option value="180000">3 minutes</option><option value="600000">10 minutes</option></select></label>
+        <button type="button" id="settingsRuntimeSave" class="thread-action-button">Save runtime settings</button>
+        <p id="settingsRuntimeError" role="alert" hidden></p>
+        <div class="settings-section-title settings-section-spaced">Open preview</div>
+        <form id="settingsBrowserForm" autocomplete="off">
+          <label for="settingsBrowserUrl">Browser URL</label>
+          <input id="settingsBrowserUrl" inputmode="url" spellcheck="false" placeholder="https://example.com" aria-describedby="settingsBrowserError">
+          <small role="alert" id="settingsBrowserError" hidden></small>
+          <button type="submit" class="thread-action-button">Open Browser panel</button>
+        </form>
+      </section>
+    </main>
+  </div>
+</dialog>
+<dialog class="permission-confirm-dialog" id="goalDialog" aria-labelledby="goalTitle">
+  <form id="goalForm" class="permission-confirm-card">
+    <div class="permission-confirm-head"><h2 id="goalTitle">Goal</h2></div>
+    <label class="integration-editor-field"><span>Objective</span><textarea id="goalObjective" rows="4" maxlength="4000" required></textarea></label>
+    <label class="integration-editor-field"><span>Token budget (optional)</span><input id="goalBudget" type="number" min="1" step="1"></label>
+    <p id="goalUsage" class="muted" hidden></p>
+    <p id="goalError" role="alert" hidden></p>
+    <div class="permission-confirm-actions">
+      <button type="button" id="goalRemove" hidden>Clear goal</button>
+      <button type="button" id="goalPause" hidden>Pause</button>
+      <button type="button" id="goalCancel">Cancel</button>
+      <button type="submit" id="goalSave">Start goal</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="permission-confirm-dialog" id="integrationEditor" aria-labelledby="integrationEditorTitle">
+  <form class="permission-confirm-card" id="integrationEditorForm">
+    <div class="permission-confirm-head"><h2 id="integrationEditorTitle"></h2></div>
+    <div id="integrationEditorFields"></div>
+    <p id="integrationEditorError" role="alert" hidden></p>
+    <div class="permission-confirm-actions">
+      <button id="integrationEditorCancel" class="thread-action-button" type="button">Cancel</button>
+      <button class="thread-action-button" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="permission-confirm-dialog composer-sketch-dialog" id="composerSketchDialog" aria-labelledby="composerSketchTitle">
+  <div class="permission-confirm-card">
+    <div class="permission-confirm-head"><h2 id="composerSketchTitle">Sketch</h2></div>
+    <canvas id="composerSketchCanvas" width="900" height="540" aria-label="Drawing canvas"></canvas>
+    <div class="permission-confirm-actions">
+      <button type="button" class="thread-action-button" id="composerSketchClear">Clear</button>
+      <button type="button" class="thread-action-button" id="composerSketchCancel">Cancel</button>
+      <button type="button" class="thread-action-button" id="composerSketchAttach" disabled>Attach sketch</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="permission-confirm-dialog" id="composerStatusDialog" aria-labelledby="composerStatusTitle">
+  <form method="dialog" class="permission-confirm-card">
+    <div class="permission-confirm-head">
+      <h2 id="composerStatusTitle">Status</h2>
+      <button type="submit" class="icon-button" aria-label="Close" title="Close" autofocus><span class="icon-slot" data-icon="x" aria-hidden="true"></span></button>
+    </div>
+    <dl id="composerStatusDetails" class="composer-status-details"></dl>
+  </form>
+</dialog>
+<dialog class="permission-confirm-dialog" id="queueEditDialog" aria-labelledby="queueEditTitle">
+  <form class="permission-confirm-card" id="queueEditForm">
+    <div class="permission-confirm-head"><h2 id="queueEditTitle">Edit queued message</h2></div>
+    <textarea id="queueEditText" aria-labelledby="queueEditTitle" rows="5" autofocus></textarea>
+    <p id="queueEditError" role="alert" hidden></p>
+    <div class="permission-confirm-actions">
+      <button id="queueEditCancel" class="thread-action-button" type="button">Cancel</button>
+      <button class="thread-action-button" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="permission-confirm-dialog" id="fullAccessDialog" aria-labelledby="fullAccessTitle">
+  <form method="dialog" class="permission-confirm-card">
+    <div class="permission-confirm-head"><span class="icon-slot" data-icon="triangleAlert" aria-hidden="true"></span><div><h2 id="fullAccessTitle">Turn on Full Access?</h2><p>Codex will be able to run commands, use the internet, and create and edit files anywhere on this computer without your permission.</p></div></div>
+    <div class="permission-risk-list">
+      <div><span class="icon-slot" data-icon="file"></span><span><strong>Files and folders</strong><small>Read, create, modify, upload, or delete files anywhere on this computer</small></span></div>
+      <div><span class="icon-slot" data-icon="terminal"></span><span><strong>Terminal commands</strong><small>Run commands, install software, and change system settings</small></span></div>
+      <div><span class="icon-slot" data-icon="globe"></span><span><strong>Internet and connected apps</strong><small>Access websites, send data, and use enabled plugins</small></span></div>
+    </div>
+    <div class="permission-confirm-actions"><button value="cancel" autofocus>Cancel</button><button type="button" class="danger" id="confirmFullAccess">Confirm</button></div>
+  </form>
+</dialog>
+<dialog class="image-viewer" id="imageViewer" aria-labelledby="imageViewerTitle">
+  <div class="image-viewer-card">
+    <div class="image-viewer-toolbar">
+      <div class="image-viewer-heading"><strong id="imageViewerTitle">Image</strong><span id="imageViewerPath"></span></div>
+      <a class="image-viewer-original" id="imageViewerOriginal" target="_blank" rel="noopener noreferrer">Open original</a>
+      <button class="icon-button" id="closeImageViewer" type="button" aria-label="Close image viewer"><span class="icon-slot" data-icon="x"></span></button>
+    </div>
+    <div class="image-viewer-stage">
+      <img id="imageViewerImage" alt="">
+      <div class="image-viewer-error" id="imageViewerError" hidden>Image could not be loaded.</div>
+    </div>
+  </div>
+</dialog>
+<dialog class="image-viewer file-preview" id="filePreview" aria-labelledby="filePreviewTitle">
+  <div class="image-viewer-card">
+    <header class="image-viewer-toolbar">
+      <div class="image-viewer-heading"><strong id="filePreviewTitle"></strong><span id="filePreviewPath"></span></div>
+      <a class="image-viewer-original" id="filePreviewDownload" download>Download</a>
+      <form method="dialog"><button class="icon-button" type="submit" title="Close preview" aria-label="Close preview" autofocus><span class="icon-slot" data-icon="x"></span></button></form>
+    </header>
+    <div class="file-preview-stage">
+      <p id="filePreviewStatus" role="status" hidden></p>
+      <div id="filePreviewContent"></div>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,460 @@
+/* Composer permission surface and native side-panel utilities. */
+.permission-picker {
+  position: relative;
+  min-width: 0;
+}
+.permission-menu {
+  position: absolute;
+  left: 0;
+  bottom: 36px;
+  z-index: 45;
+  width: 296px;
+  max-height: min(434px, var(--composer-popup-height, 100dvh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--app-border-default);
+  border-radius: 10px;
+  background: var(--app-panel);
+  color: var(--app-text);
+  box-shadow: var(--app-elevation-shadow);
+}
+.permission-menu[hidden] {
+  display: none;
+}
+.permission-options {
+  display: flex;
+  flex-direction: column;
+}
+.permission-option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 18px;
+  align-items: start;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 8px;
+  text-align: left;
+  color: var(--app-text);
+}
+.permission-option:hover {
+  background: var(--app-hover);
+}
+.permission-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+.permission-option:disabled:hover {
+  background: transparent;
+}
+.permission-option-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--app-text-secondary);
+}
+.permission-option-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.permission-option-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.permission-option-copy strong {
+  font-size: var(--text-small);
+  font-weight: 560;
+}
+.permission-option-copy small {
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+  line-height: 15px;
+}
+.permission-option-check {
+  min-height: 18px;
+  color: var(--app-text);
+}
+.permission-option-check .icon-slot,
+.permission-option-check svg {
+  width: 15px;
+  height: 15px;
+}
+.permission-confirm-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(480px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-dialog);
+  background: var(--app-panel);
+  color: var(--app-text);
+  box-shadow: var(--app-elevation-shadow);
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-4);
+}
+.permission-confirm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(2px);
+}
+.permission-confirm-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: clamp(16px, 5vw, 20px);
+  overflow-wrap: anywhere;
+}
+.permission-confirm-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.permission-confirm-head:has(> .icon-slot) {
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+}
+.permission-confirm-head:has(> .icon-button) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+.permission-confirm-head > .icon-slot {
+  color: #e39b45;
+}
+.permission-confirm-head h2 {
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+  font-weight: var(--weight-semibold);
+}
+.permission-confirm-head p {
+  margin-top: 6px;
+  color: var(--app-text-secondary);
+  font-size: var(--text-small);
+  line-height: 18px;
+}
+.permission-risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: var(--space-1);
+}
+.permission-risk-list > div {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--app-border-default);
+  border-radius: 9px;
+  background: var(--app-fog);
+}
+.permission-risk-list > div > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.permission-risk-list strong {
+  font-size: var(--text-small);
+  font-weight: 560;
+}
+.permission-risk-list small {
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+  line-height: 15px;
+}
+.permission-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: var(--space-1);
+}
+.permission-confirm-actions button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-control);
+  background: var(--app-panel);
+  color: var(--app-text);
+}
+.permission-confirm-actions button:hover:not(:disabled) {
+  background: var(--app-hover);
+}
+.permission-confirm-actions button[type='submit'] {
+  border-color: transparent;
+  background: var(--app-text);
+  color: var(--app-panel);
+  font-weight: var(--weight-semibold);
+}
+.permission-confirm-actions button[type='submit']:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--app-text) 85%, var(--app-panel));
+}
+.permission-confirm-actions .danger {
+  background: color-mix(in srgb, var(--app-danger) 12%, var(--app-panel));
+  color: var(--app-danger);
+  border-color: color-mix(in srgb, var(--app-danger) 28%, var(--app-border-default));
+  font-weight: var(--weight-semibold);
+}
+.permission-confirm-actions .danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--app-danger) 20%, var(--app-panel));
+}
+.permission-confirm-actions button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+.permission-confirm-card [role='alert'] {
+  color: var(--app-danger);
+  font-size: var(--text-small);
+}
+#integrationEditorFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.integration-editor-field {
+  display: grid;
+  gap: var(--space-1);
+}
+.integration-editor-field[hidden] { display: none; }
+.integration-editor-field > span { font-weight: var(--weight-medium); }
+.integration-editor-field:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  gap: var(--space-2);
+}
+.integration-editor-field > input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--app-text);
+}
+.permission-confirm-card :where(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-control);
+  background: var(--app-input);
+}
+.permission-confirm-card :is(input:not([type='checkbox']), select, textarea):focus {
+  outline: 2px solid var(--app-link);
+  outline-offset: -2px;
+}
+.permission-confirm-card :is(input, select):disabled {
+  opacity: .65;
+}
+.permission-confirm-card select {
+  appearance: none;
+  padding-inline-end: var(--space-8);
+  background-image:
+    linear-gradient(45deg, transparent 38%, currentColor 39% 60%, transparent 61%),
+    linear-gradient(135deg, transparent 38%, currentColor 39% 60%, transparent 61%);
+  background-position: right calc(var(--space-3) + 4px) center, right var(--space-3) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.permission-confirm-card textarea { resize: vertical; }
+@media (forced-colors: active) {
+  .permission-confirm-card select { appearance: auto; background-image: none; padding-inline-end: var(--space-3); }
+}
+.side-panel-terminal,
+.side-task-panel {
+  min-height: 0;
+  flex: 1;
+  background: var(--app-panel);
+}
+.side-panel-terminal[hidden],
+.side-task-panel[hidden] {
+  display: none;
+}
+.side-panel-terminal:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+.side-terminal-host {
+  min-height: 0;
+  height: auto;
+  padding: 7px 8px;
+  background: var(--app-panel);
+}
+.side-task-panel {
+  overflow: auto;
+  padding: 8px;
+}
+.side-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.side-task-empty {
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+  line-height: 18px;
+}
+.side-task-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px;
+  border: 1px solid var(--app-border-default);
+  border-radius: 9px;
+  background: var(--app-fog);
+  color: var(--app-text);
+  text-align: left;
+}
+.side-task-card:hover {
+  background: var(--app-hover);
+}
+.side-task-card[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.72;
+}
+.side-task-card > .icon-slot {
+  width: 17px;
+  height: 17px;
+  color: var(--app-text-secondary);
+}
+.side-task-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.side-task-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-small);
+  font-weight: 560;
+}
+.side-task-copy small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+  line-height: 15px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.side-task-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+  text-transform: capitalize;
+}
+.side-task-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.side-task-status.running,
+.side-task-status.pendingInit {
+  color: #78aaf2;
+}
+.side-task-status.completed {
+  color: var(--app-success, #65a976);
+}
+.side-task-status.errored,
+.side-task-status.interrupted {
+  color: #d56b6b;
+}
+@media (max-width: 720px) {
+  .permission-menu {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 112px;
+    width: auto;
+  }
+}
+.activity-output.file-change-output {
+  max-height: 280px;
+  margin: 4px 0 6px 22px;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--app-border-default);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--app-text) 5%, var(--app-main));
+  white-space: normal;
+}
+.file-change-progress {
+  padding: 10px;
+  color: var(--app-text-tertiary);
+  font: var(--text-small)/18px var(--mono);
+}
+.file-change-output-item + .file-change-output-item {
+  border-top: 1px solid var(--app-border-default);
+}
+.file-change-output-head {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  color: var(--app-text);
+  font: var(--text-small)/18px var(--mono);
+}
+.file-change-output-head > .icon-slot,
+.file-change-output-head > .icon-slot svg {
+  width: 14px;
+  height: 14px;
+}
+.file-change-output-head > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-change-output-head small {
+  margin-left: auto;
+  color: var(--app-text-tertiary);
+  font-size: var(--text-small);
+  text-transform: capitalize;
+}
+.file-change-output-item pre {
+  margin: 0;
+  padding: 8px 10px;
+  border-top: 1px solid var(--app-border-default);
+  overflow: auto;
+  color: var(--app-text);
+  font: var(--text-small)/17px var(--mono);
+  white-space: pre;
+}
+.file-change-inline-diff {
+  border-top: 1px solid var(--app-border-default);
+  overflow: auto;
+}
+.file-change-inline-hunk + .file-change-inline-hunk {
+  border-top: 1px solid var(--app-border-default);
+}
+.file-change-inline-diff .review-hunk-head {
+  font-size: var(--text-small);
+  line-height: 17px;
+}
+.file-change-inline-diff .review-line {
+  grid-template-columns: 22px minmax(max-content, 1fr);
+  font-size: var(--text-small);
+  line-height: 17px;
+}
+.file-change-inline-diff .review-line code {
+  padding-block: 0;
+}
+.file-change-activity .activity-result {
+  color: var(--app-text-tertiary);
+  transition: transform 0.16s;
+}
+.file-change-activity.expanded .activity-result {
+  transform: rotate(90deg);
+}

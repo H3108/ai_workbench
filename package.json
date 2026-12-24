@@ -1,0 +1,49 @@
+{
+  "name": "ai-workbench",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "bun run server/index.ts",
+    "start:demo": "bun run server/index.ts --demo-login",
+    "dev": "bun run scripts/dev.ts",
+    "build": "bun scripts/build.ts",
+    "check": "bun run typecheck && bun scripts/build.ts --check",
+    "check:docs": "bun scripts/check-docs.ts",
+    "test": "bun run test:unit",
+    "test:workbench": "bun test tests/unit/workbench-service.test.ts",
+    "test:accounts": "bun test tests/unit/workbench-accounts.test.ts && bun tests/e2e/workbench-accounts.e2e.mjs && bun tests/e2e/demo-login.e2e.mjs",
+    "test:im": "bun test tests/unit/im-service.test.ts",
+    "test:multi-project": "bun tests/e2e/multi-project.e2e.mjs",
+    "test:unit": "bun test ./tests/unit",
+    "test:integration": "bun test tests/integration/app-server.integration.test.ts",
+    "test:performance": "bun tests/integration/history-performance.ts && bun tests/integration/task-volume.ts",
+    "test:browser": "bun scripts/test-suite.ts browser",
+    "test:e2e": "bun scripts/test-suite.ts e2e",
+    "test:desktop": "bun tests/e2e/desktop.mjs",
+    "test:vps:preview": "node tests/e2e/vps-preview.e2e.mjs",
+    "typecheck": "tsc --noEmit && tsc -p public/tsconfig.json"
+  },
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "1.78.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "dingtalk-stream": "2.1.5",
+    "dompurify": "^3.5.2",
+    "katex": "^0.19.1",
+    "lottie-web": "5.13.0",
+    "marked": "^16.4.2",
+    "node-pty": "^1.1.0",
+    "playwright": "^1.61.1",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "@types/jsdom": "21.1.7",
+    "@types/ws": "^8.18.1",
+    "jsdom": "^26.1.0",
+    "typescript": "5.9.3"
+  }
+}
