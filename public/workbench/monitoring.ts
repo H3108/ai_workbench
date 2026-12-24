@@ -23,6 +23,13 @@ function size(bytes: number) {
 function percent(free: number, total: number) {
   return total ? ((1 - free / total) * 100).toFixed(1) + '%' : '无法读取';
 }
+
+/** Keep an incomplete upstream user-agent readable in the service summary. */
+export function formatCodexUserAgent(value: string | null | undefined) {
+  const userAgent = value?.trim() ?? '';
+  return userAgent ? userAgent.replace(/\bunknown\b/gi, '版本未知') : '';
+}
+
 function chart(
   title: string,
   key: Exclude<keyof MetricPoint, 'at'>,
@@ -173,7 +180,7 @@ export const monitoringPage: PageFactory = (root, api, refresh) => {
     connection.textContent = data.codexReady ? '已连接' : '已断开';
     connection.dataset.tone = data.codexReady ? 'good' : 'bad';
     const protocol = health.querySelector<HTMLElement>('[data-codex-protocol]');
-    if (protocol) protocol.textContent = data.codexProtocol?.userAgent ? data.codexProtocol.userAgent : '';
+    if (protocol) protocol.textContent = formatCodexUserAgent(data.codexProtocol?.userAgent);
     setServiceState(health.querySelector<HTMLElement>('[data-model-verification]')!, modelStatuses[data.modelState]);
     const lastVerification = health.querySelector<HTMLElement>('[data-model-verified-at]')!;
     const verifiedAt = data.modelVerifiedAt ? Date.parse(data.modelVerifiedAt) : NaN;
